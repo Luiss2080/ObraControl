@@ -1,22 +1,21 @@
-# ObraControl: plan
+# ObraControl: plan de trabajo
 
-## Fase 0. Validación
-- [ ] Entrevistar a 5 posibles clientes (constructoras y arquitectos)
-- [ ] Confirmar el problema y cuánto pagarían
-- [ ] Probar pantallas de muestra
+## Antes de invertir más
+- [ ] Entrevistar a 5 constructoras o arquitectos y preguntar cuánto pagarían
 
-## Fase 1. Base local
-- [ ] Navegación y esquema SQLite
-- [ ] Presupuesto por rubro
-- [ ] Gastos con respaldo
-- [ ] Fotos de avance
+## Hecho
+- [x] Esquema SQLite y migraciones
+- [x] Lista y alta de obras
+- [x] Rubros, gastos y cálculo de desvío con pruebas
 
-## Fase 2. Diferenciador
-- [ ] Desvío por rubro
-- [ ] Reporte semanal en PDF
-- [ ] Definir servidor solo si las funciones compartidas lo requieren
+## Siguiente, en orden
+1. [ ] Editar y borrar obras, rubros y gastos (`src/db/obras.ts`)
+2. [ ] Historial de gastos por rubro, con proveedor
+3. [ ] Foto del comprobante (`npx expo install expo-image-picker`)
+4. [ ] Pantalla de avance con porcentaje, nota y fotos
+5. [ ] Reporte semanal en PDF (`npx expo install expo-print`) y compartir con `expo-sharing`
+6. [ ] Exportar CSV con `src/lib/csv.ts`
+7. [ ] Piloto con 1 a 3 obras reales
 
-## Fase 3. Piloto
-- [ ] Probar con 1 a 3 clientes reales
-- [ ] Verificar los criterios de [SPEC.md](SPEC.md)
-- [ ] Ajustar y decidir precio
+## Cómo empezar
+`npm install`, `npx expo start`. Antes de subir: `npm run typecheck` y `npm test`.
