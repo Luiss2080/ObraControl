@@ -1,219 +1,125 @@
 # Modelo de datos — ObraControl
 
-> Diseño detallado de la base SQLite: campos, validaciones, consultas y migraciones. Complementa la sección 6 de [SPEC.md](SPEC.md).
+Base SQLite local (expo-sqlite). La parte 1 describe **las tablas que ya existen en el código**; la parte 2, los **cambios propuestos** para la propuesta.
 
-## 1. Convenciones
+## Convenciones
+- Claves `id INTEGER PRIMARY KEY AUTOINCREMENT`; referencias `<entidad>_id`.
+- Fechas como texto ISO 8601. Importes como `REAL`, redondeados a 2 decimales al calcular.
+- Las migraciones van en `src/db/schema.ts`: se agrega una al final y **nunca se edita una publicada**.
+- Activar `PRAGMA foreign_keys = ON` y usar transacciones cuando se escriben varias tablas.
+- Consultas siempre con parámetros, sin concatenar texto del usuario.
 
-- Base local `SQLite` con `expo-sqlite`; versión del esquema en `PRAGMA user_version`.
-- Claves primarias `INTEGER AUTOINCREMENT` llamadas `id`.
-- Fechas como texto ISO `AAAA-MM-DD` (y `AAAA-MM-DDTHH:MM` cuando hay hora). Nunca se guardan textos como «hoy».
-- Montos como `REAL` en bolivianos; se redondean a 2 decimales al guardar y se formatean al mostrar.
-- Booleanos como `INTEGER` 0/1.
-- Los textos se guardan sin espacios sobrantes (`trim()`).
-- Todas las consultas usan parámetros (`?`), nunca concatenan texto del usuario.
-- Las claves foráneas se activan con `PRAGMA foreign_keys = ON` al abrir la base.
+## 1. Tablas actuales
 
-## 2. Relaciones
+### `obras`
 
-| Campo | Apunta a | Comportamiento |
+| Campo | Tipo | Descripción |
 |---|---|---|
-| `rubros.obra_id` | `obras` | Al borrar el padre se borran los hijos |
-| `gastos.rubro_id` | `rubros` | Al borrar el padre se borran los hijos |
-| `avances.obra_id` | `obras` | Al borrar el padre se borran los hijos |
+| id | INTEGER | Clave primaria |
+| nombre | TEXT | Texto |
+| presupuesto_total | REAL | Importe en Bs, mayor o igual a 0 |
+| fecha_inicio | TEXT | Fecha en formato ISO 8601 |
 
-```
-obras  ──<  rubros, avances
-rubros  ──<  gastos
-gastos
-avances
-```
+### `rubros`
 
-## 3. Detalle por tabla
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | INTEGER | Clave primaria |
+| obra_id | INTEGER | Referencia a la tabla relacionada |
+| nombre | TEXT | Texto |
+| presupuesto | REAL | Número |
 
-### 3.1 `obras`
+### `gastos`
 
-Cada obra con su presupuesto total.
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | INTEGER | Clave primaria |
+| rubro_id | INTEGER | Referencia a la tabla relacionada |
+| descripcion | TEXT | Texto |
+| monto | REAL | Importe en Bs, mayor o igual a 0 |
+| fecha | TEXT | Fecha en formato ISO 8601 |
+| proveedor | TEXT | Texto |
 
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `nombre` | TEXT → `string` | Texto | Obligatorio; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí nombre» |
-| `presupuesto_total` | REAL → `number` | Numérico decimal | Obligatorio; Mayor o igual a 0; Hasta 2 decimales; Valor inicial `0` | «Ingresá un número válido» |
-| `fecha_inicio` | TEXT → `string \| null` | Fecha | Opcional; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
+### `avances`
 
-**Índices recomendados** (agregarlos en la migración si aún no existen):
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | INTEGER | Clave primaria |
+| obra_id | INTEGER | Referencia a la tabla relacionada |
+| fecha | TEXT | Fecha en formato ISO 8601 |
+| porcentaje | REAL | Número |
+| nota | TEXT | Texto |
 
-```sql
-CREATE INDEX IF NOT EXISTS idx_obras_fecha_inicio ON obras(fecha_inicio);
-```
+### `fotos`
 
-**Consultas base** (en `src/db/obras.ts`):
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | INTEGER | Clave primaria |
+| avance_id | INTEGER | Referencia a la tabla relacionada |
+| uri | TEXT | Ruta local del archivo |
+| fecha | TEXT | Fecha en formato ISO 8601 |
 
-```ts
-listar(): Promise<Obra[]>            // SELECT * FROM obras ORDER BY id DESC
-obtener(id: number): Promise<Obra | null>   // SELECT * FROM obras WHERE id = ?
-crear(datos: NuevoObra): Promise<number>   // INSERT INTO obras (nombre, presupuesto_total, fecha_inicio) VALUES (?, ?, ?)
-actualizar(id: number, datos: NuevoObra): Promise<void>   // UPDATE obras SET nombre = ?, presupuesto_total = ?, fecha_inicio = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM obras WHERE id = ?
-```
+## 2. Cambios propuestos
 
-### 3.2 `rubros`
+El SQL es una guía. Antes de aplicarlo, comparalo con las tablas actuales: si un concepto ya existe con otro nombre, reutilizalo en lugar de duplicarlo, y definí las referencias y valores por defecto.
 
-Partidas de la obra con su presupuesto.
+### HU-01 Historial de gastos por rubro
 
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `obra_id` | INTEGER → `number` | Selector de obras | Obligatorio; Debe existir en `obras` | «Elegí un registro» |
-| `nombre` | TEXT → `string` | Texto | Obligatorio; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí nombre» |
-| `presupuesto` | REAL → `number` | Numérico decimal | Obligatorio; Mayor o igual a 0; Hasta 2 decimales; Valor inicial `0` | «Ingresá un número válido» |
+La tabla `gastos` ya tiene los campos necesarios (proveedor, fecha).
 
-**Índices recomendados** (agregarlos en la migración si aún no existen):
+Regla a respetar: Editar un gasto recalcula el desvío.
 
-```sql
-CREATE INDEX IF NOT EXISTS idx_rubros_obra_id ON rubros(obra_id);
-```
+### HU-02 Foto del comprobante
 
-**Consultas base** (en `src/db/rubros.ts`):
-
-```ts
-listar(): Promise<Rubro[]>            // SELECT * FROM rubros ORDER BY id DESC
-obtener(id: number): Promise<Rubro | null>   // SELECT * FROM rubros WHERE id = ?
-crear(datos: NuevoRubro): Promise<number>   // INSERT INTO rubros (obra_id, nombre, presupuesto) VALUES (?, ?, ?)
-actualizar(id: number, datos: NuevoRubro): Promise<void>   // UPDATE rubros SET obra_id = ?, nombre = ?, presupuesto = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM rubros WHERE id = ?
-listarPorObra(obra_id: number): Promise<Rubro[]>   // WHERE obra_id = ?
-```
-
-### 3.3 `gastos`
-
-Gastos reales por rubro y proveedor.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `rubro_id` | INTEGER → `number` | Selector de rubros | Obligatorio; Debe existir en `rubros` | «Elegí un registro» |
-| `descripcion` | TEXT → `string` | Texto largo | Obligatorio; Hasta 280 caracteres | «Máximo 280 caracteres» |
-| `monto` | REAL → `number` | Numérico decimal | Obligatorio; Mayor a 0; Hasta 2 decimales | «Ingresá un monto mayor a 0» |
-| `fecha` | TEXT → `string` | Fecha | Obligatorio; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
-| `proveedor` | TEXT → `string \| null` | Texto | Opcional; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí proveedor» |
-
-**Índices recomendados** (agregarlos en la migración si aún no existen):
+Columnas nuevas en `gastos`:
 
 ```sql
-CREATE INDEX IF NOT EXISTS idx_gastos_rubro_id ON gastos(rubro_id);
-CREATE INDEX IF NOT EXISTS idx_gastos_fecha ON gastos(fecha);
+ALTER TABLE gastos ADD COLUMN foto_uri TEXT;
 ```
 
-**Consultas base** (en `src/db/gastos.ts`):
+- `foto_uri`: ruta local del archivo.
 
-```ts
-listar(): Promise<Gasto[]>            // SELECT * FROM gastos ORDER BY id DESC
-obtener(id: number): Promise<Gasto | null>   // SELECT * FROM gastos WHERE id = ?
-crear(datos: NuevoGasto): Promise<number>   // INSERT INTO gastos (rubro_id, descripcion, monto, fecha, proveedor) VALUES (?, ?, ?, ?, ?)
-actualizar(id: number, datos: NuevoGasto): Promise<void>   // UPDATE gastos SET rubro_id = ?, descripcion = ?, monto = ?, fecha = ?, proveedor = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM gastos WHERE id = ?
-listarPorRubro(rubro_id: number): Promise<Gasto[]>   // WHERE rubro_id = ?
-```
+Regla a respetar: Borrar el gasto borra su foto.
 
-### 3.4 `avances`
+### HU-03 Avance de obra
 
-Porcentaje de avance con notas.
+La tabla `avances` ya tiene los campos necesarios (obra_id, porcentaje, nota, fecha).
 
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `obra_id` | INTEGER → `number` | Selector de obras | Obligatorio; Debe existir en `obras` | «Elegí un registro» |
-| `fecha` | TEXT → `string` | Fecha | Obligatorio; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
-| `porcentaje` | REAL → `number` | Numérico decimal | Obligatorio; Mayor o igual a 0; Hasta 2 decimales | «Ingresá un número válido» |
-| `nota` | TEXT → `string \| null` | Texto largo | Opcional; Hasta 280 caracteres | «Máximo 280 caracteres» |
-
-**Índices recomendados** (agregarlos en la migración si aún no existen):
+Tabla nueva `avance_fotos`:
 
 ```sql
-CREATE INDEX IF NOT EXISTS idx_avances_obra_id ON avances(obra_id);
-CREATE INDEX IF NOT EXISTS idx_avances_fecha ON avances(fecha);
+CREATE TABLE avance_fotos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  avance_id INTEGER,
+  uri TEXT
+);
 ```
 
-**Consultas base** (en `src/db/avances.ts`):
+- `avance_id`: referencia a la tabla relacionada.
+- `uri`: ruta local del archivo.
 
-```ts
-listar(): Promise<Avanc[]>            // SELECT * FROM avances ORDER BY id DESC
-obtener(id: number): Promise<Avanc | null>   // SELECT * FROM avances WHERE id = ?
-crear(datos: NuevoAvanc): Promise<number>   // INSERT INTO avances (obra_id, fecha, porcentaje, nota) VALUES (?, ?, ?, ?)
-actualizar(id: number, datos: NuevoAvanc): Promise<void>   // UPDATE avances SET obra_id = ?, fecha = ?, porcentaje = ?, nota = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM avances WHERE id = ?
-listarPorObra(obra_id: number): Promise<Avanc[]>   // WHERE obra_id = ?
-```
+Regla a respetar: El porcentaje va de 0 a 100.
 
-## 4. Tipos TypeScript
+### HU-04 Reporte semanal en PDF
 
-Copiar a `src/db/tipos.ts`:
+No agrega tablas: se resuelve con una consulta del período.
 
-```ts
-export interface Obra {
-  id: number;
-  nombre: string;
-  presupuesto_total: number;
-  fecha_inicio: string | null;
-}
-export type NuevoObra = Omit<Obra, 'id'>;
+### HU-05 Exportación CSV
 
-export interface Rubro {
-  id: number;
-  obra_id: number;
-  nombre: string;
-  presupuesto: number;
-}
-export type NuevoRubro = Omit<Rubro, 'id'>;
+No agrega tablas: se resuelve con una consulta de gastos.
 
-export interface Gasto {
-  id: number;
-  rubro_id: number;
-  descripcion: string;
-  monto: number;
-  fecha: string;
-  proveedor: string | null;
-}
-export type NuevoGasto = Omit<Gasto, 'id'>;
+## 3. Integridad y validaciones
+- RP-01: Editar un gasto recalcula el desvío. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-02: Borrar el gasto borra su foto. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-03: El porcentaje va de 0 a 100. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-04: Sin avances en la semana se indica. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-05: Se escapan comas y comillas. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
 
-export interface Avanc {
-  id: number;
-  obra_id: number;
-  fecha: string;
-  porcentaje: number;
-  nota: string | null;
-}
-export type NuevoAvanc = Omit<Avanc, 'id'>;
+## 4. Índices recomendados
+- Un índice por cada columna `_id` usada en listados.
+- Un índice por las fechas que se filtran.
 
-```
-
-## 5. Valores permitidos (enumeraciones)
-
-Esta app no usa columnas con valores cerrados.
-
-## 6. Migraciones
-
-Migración 1 = esquema inicial (ya en `src/db/schema.ts`). Cada cambio posterior es una migración nueva al final de la lista; nunca se edita una ya publicada.
-
-No se prevén migraciones adicionales dentro del MVP.
-
-## 7. Esquema inicial completo
-
-```sql
-CREATE TABLE obras (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT NOT NULL, presupuesto_total REAL NOT NULL DEFAULT 0, fecha_inicio TEXT);
-CREATE TABLE rubros (id INTEGER PRIMARY KEY AUTOINCREMENT, obra_id INTEGER NOT NULL REFERENCES obras(id) ON DELETE CASCADE, nombre TEXT NOT NULL, presupuesto REAL NOT NULL DEFAULT 0);
-CREATE TABLE gastos (id INTEGER PRIMARY KEY AUTOINCREMENT, rubro_id INTEGER NOT NULL REFERENCES rubros(id) ON DELETE CASCADE, descripcion TEXT NOT NULL, monto REAL NOT NULL, fecha TEXT NOT NULL, proveedor TEXT);
-CREATE TABLE avances (id INTEGER PRIMARY KEY AUTOINCREMENT, obra_id INTEGER NOT NULL REFERENCES obras(id) ON DELETE CASCADE, fecha TEXT NOT NULL, porcentaje REAL NOT NULL, nota TEXT);
-```
-
-## 8. Reglas de integridad que NO delega a la base
-
-- **RN-01** La suma de los presupuestos de los rubros no puede superar el presupuesto total de la obra (se advierte, no se bloquea).
-- **RN-02** Un gasto siempre pertenece a un rubro.
-- **RN-03** Desviación de un rubro = gasto real − presupuesto del rubro.
-- **RN-04** Un rubro está en alerta al llegar al 80% de su presupuesto y en sobrecosto al superar el 100%.
-- **RN-05** El avance de la obra es un valor de 0 a 100 y se registra con fecha; el último valor es el actual.
-- **RN-06** El avance no puede disminuir salvo corrección explícita con nota.
-
-Estas reglas se implementan en `src/lib/` como funciones puras y se prueban de forma automática (ver [PRUEBAS.md](PRUEBAS.md)).
+## 5. Respaldo y privacidad
+- Exportar todas las tablas a un archivo con fecha y permitir restaurarlo en una instalación limpia.
+- No guardar datos que ninguna pantalla use.
+- Borrar un registro borra también sus fotos y archivos.

@@ -1,285 +1,180 @@
-# Pantallas y flujos — ObraControl
+# Pantallas — ObraControl
 
-> Guía de interfaz para construir cada pantalla: ruta, contenido, estados y bosquejo. Complementa la sección 5 de [SPEC.md](SPEC.md).
+## Mapa de navegación
+```
+app/index.tsx  (Lista de obras)
+├── app/obra/nueva.tsx  (Alta de obra)
+├── app/obra/[id].tsx  (Detalle de obra)
+├── app/historial-gastos-rubro.tsx  (HU-01, propuesta)
+├── app/foto-comprobante.tsx  (HU-02, propuesta)
+├── app/avance-obra.tsx  (HU-03, propuesta)
+├── app/reporte-semanal-en-pdf.tsx  (HU-04, propuesta)
+└── app/exportacion-csv.tsx  (HU-05, propuesta)
+```
+Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como sección del detalle.
 
-## 1. Mapa de rutas
+## Elementos comunes
+- Encabezado con título y botón volver.
+- Botón principal abajo, visible con el teclado cerrado.
+- Estado **cargando**, estado **vacío** con la acción para empezar y estado **error** con «Reintentar».
+- Confirmación antes de borrar o anular.
 
-| Pantalla | Archivo (Expo Router) | Tipo |
-|---|---|---|
-| Inicio | `app/index.tsx` | Inicio |
-| Detalle de obra | `app/detalle-de-obra.tsx` | Detalle |
-| Formulario de rubro | `app/formulario-de-rubro.tsx` | Formulario |
-| Formulario de gasto | `app/formulario-de-gasto.tsx` | Formulario |
-| Comparación | `app/comparacion.tsx` | Lista / vista |
-| Avance | `app/avance.tsx` | Lista / vista |
+## Pantallas ya programadas
 
-**Convenciones de interfaz**
+### Lista de obras — `app/index.tsx`
+- **Objetivo:** Ver obras y abrir una.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-- Una acción principal por pantalla, en un botón grande abajo o en un botón flotante.
-- Los formularios se abren como pantalla completa, validan al enviar y muestran el error junto al campo.
-- Toda lista tiene estado vacío con una frase y un botón que lleva a la acción.
-- Las acciones que borran piden confirmación explícita con el nombre del registro.
-- El botón atrás nunca pierde datos sin avisar: si el formulario tiene cambios, se pregunta antes de salir.
-- Textos en español de Bolivia (voseo opcional, siempre claros); montos como `Bs 1.250,00`.
+### Alta de obra — `app/obra/nueva.tsx`
+- **Objetivo:** Cargar nombre, presupuesto y fecha.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-## 2. Detalle por pantalla
+### Detalle de obra — `app/obra/[id].tsx`
+- **Objetivo:** Rubros, gastos y desvío.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-### 2.1 Inicio
+## Pantallas de la propuesta
 
-- **Archivo:** `app/index.tsx`
-- **Qué muestra:** Obras con avance, gastado vs presupuesto y alertas
-- **Acciones:** Nueva obra
+### HU-01 Historial de gastos por rubro — `app/historial-gastos-rubro.tsx`
 
-**Bosquejo**
+**Qué muestra:** Detalle del rubro.
+
+**Objetivo:** justificar cada monto.
 
 ```
 ┌──────────────────────────────┐
-│ ObraControl                  │
+│ ← Historial de gastos por ru │
 ├──────────────────────────────┤
-│ [ Resumen y alertas ]        │
-│                              │
-│  ▸ Detalle de obra          │
-│  ▸ Comparación              │
-│  ▸ Avance                   │
-│                              │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** abro un rubro → veo cada gasto con fecha y proveedor.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Obras con avance, gastado vs presupuesto y alertas |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Editar un gasto recalcula el desvío.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-02 Foto del comprobante — `app/foto-comprobante.tsx`
 
-### 2.2 Detalle de obra
+**Qué muestra:** Cámara y visor.
 
-- **Archivo:** `app/detalle-de-obra.tsx`
-- **Qué muestra:** Resumen, rubros, gastos y avance
-- **Acciones:** Agregar rubro o gasto, registrar avance
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-04, HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** respaldar los gastos.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Detalle de obra             │
+│ ← Foto del comprobante       │
 ├──────────────────────────────┤
-│ nombre                       │
-│ Resumen / totales            │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
 ├──────────────────────────────┤
-│ • registro 1                 │
-│ • registro 2                 │
-│ • registro 3                 │
-│                         (+)  │
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** adjunto una foto al gasto → queda unida y se puede ampliar.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay obras. Tocá «Agregar rubro o gasto» para empezar. |
-| Con datos | Resumen, rubros, gastos y avance |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Borrar el gasto borra su foto.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-03 Avance de obra — `app/avance-obra.tsx`
 
-### 2.3 Formulario de rubro
+**Qué muestra:** Línea de tiempo de avance.
 
-- **Archivo:** `app/formulario-de-rubro.tsx`
-- **Qué muestra:** Nombre y presupuesto
-- **Acciones:** Guardar
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-04 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Campos del formulario**
-
-| Campo | Control | Obligatorio | Validación |
-|---|---|---|---|
-| obra id | Selector de obras | Sí | Debe existir en `obras` |
-| nombre | Texto | Sí | Texto de 1 a 80 caracteres sin espacios sobrantes |
-| presupuesto | Numérico decimal | Sí | Mayor o igual a 0; Hasta 2 decimales |
-
-**Bosquejo**
+**Objetivo:** mostrar progreso real.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Formulario de rubro         │
+│ ← Avance de obra             │
 ├──────────────────────────────┤
-│ obra id                      │
-│ [____________________]       │
-│ nombre                       │
-│ [____________________]       │
-│ presupuesto                  │
-│ [____________________]       │
-│                              │
-│ [        Guardar        ]    │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** registro porcentaje, nota y fotos → queda una entrada fechada.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay rubros. Tocá «Guardar» para empezar. |
-| Con datos | Nombre y presupuesto |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «El porcentaje va de 0 a 100.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-04 Reporte semanal en PDF — `app/reporte-semanal-en-pdf.tsx`
 
-### 2.4 Formulario de gasto
+**Qué muestra:** Vista previa y compartir.
 
-- **Archivo:** `app/formulario-de-gasto.tsx`
-- **Qué muestra:** Rubro, proveedor, concepto, monto, fecha
-- **Acciones:** Guardar
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-04 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Campos del formulario**
-
-| Campo | Control | Obligatorio | Validación |
-|---|---|---|---|
-| rubro id | Selector de rubros | Sí | Debe existir en `rubros` |
-| descripcion | Texto largo | Sí | Hasta 280 caracteres |
-| monto | Numérico decimal | Sí | Mayor a 0; Hasta 2 decimales |
-| fecha | Fecha | Sí | Fecha real en formato AAAA-MM-DD |
-| proveedor | Texto | No | Texto de 1 a 80 caracteres sin espacios sobrantes |
-
-**Bosquejo**
+**Objetivo:** informar al dueño sin armar nada.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Formulario de gasto         │
+│ ← Reporte semanal en PDF     │
 ├──────────────────────────────┤
-│ rubro id                     │
-│ [____________________]       │
-│ descripcion                  │
-│ [____________________]       │
-│ monto                        │
-│ [____________________]       │
-│ fecha                        │
-│ [____________________]       │
-│ proveedor                    │
-│ [____________________]       │
-│                              │
-│ [        Guardar        ]    │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** genero el reporte de la semana → muestra avance, fotos y desvío por rubro.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay gastos. Tocá «Guardar» para empezar. |
-| Con datos | Rubro, proveedor, concepto, monto, fecha |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Sin avances en la semana se indica.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-05 Exportación CSV — `app/exportacion-csv.tsx`
 
-### 2.5 Comparación
+**Qué muestra:** Botón Exportar.
 
-- **Archivo:** `app/comparacion.tsx`
-- **Qué muestra:** Tabla presupuesto vs gasto por rubro con semáforo
-- **Acciones:** Filtrar por período
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-04 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** revisar en una planilla.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Comparación                 │
+│ ← Exportación CSV            │
 ├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** exporto la obra → el archivo suma igual que la app.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Tabla presupuesto vs gasto por rubro con semáforo |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Se escapan comas y comillas.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-### 2.6 Avance
-
-- **Archivo:** `app/avance.tsx`
-- **Qué muestra:** Historial de avance con notas
-- **Acciones:** Registrar avance
-- **Historias relacionadas:** HU-03, HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
-
-```
-┌──────────────────────────────┐
-│ ←  Avance                      │
-├──────────────────────────────┤
-│ fecha · obra_id              │
-│ fecha · obra_id              │
-│ fecha · obra_id              │
-│                              │
-│                         (+)  │
-└──────────────────────────────┘
-```
-
-**Estados**
-
-| Estado | Qué ve el usuario |
-|---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay avances. Tocá «Registrar avance» para empezar. |
-| Con datos | Historial de avance con notas |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
-
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-## 3. Flujos principales
-
-**HU-01 — Crear una obra con presupuesto**
-
-```
-ingreso presupuesto 120.000 Bs  →  se crea la obra y aparece en Inicio
-```
-
-**HU-02 — Definir rubros y su presupuesto**
-
-```
-asigno rubros que suman 130.000 Bs  →  aparece una advertencia de que se supera el presupuesto total
-```
-
-**HU-03 — Registrar gastos con proveedor**
-
-```
-registro 2.500 Bs de cemento al proveedor Ferrotodo  →  el gasto aparece en el rubro y el acumulado sube
-```
-
-**HU-04 — Presupuesto vs real y alertas**
-
-```
-abro Comparación  →  aparece en alerta amarilla al 82%
-```
-
-**HU-05 — Avance con notas y exportación**
-
-```
-registro 55% con una nota  →  el avance actual pasa a 55% y se conserva el historial
-```
