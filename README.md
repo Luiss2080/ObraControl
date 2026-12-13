@@ -12,6 +12,16 @@
 
 ---
 
+## 💡 Propuesta
+
+Reporte semanal al dueño con fotos, avance y desvío del presupuesto.
+
+**Para:** Constructoras y arquitectos · **Estado:** propuesta, aún sin construir
+
+📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
+
+> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+
 ## 🚀 Características
 
 - Obras con presupuesto total y fecha de inicio.
