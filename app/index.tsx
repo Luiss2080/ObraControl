@@ -1,52 +1,40 @@
+import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { useCallback, useState } from 'react';
+import { Pressable, StyleSheet, Text } from 'react-native';
 
+import { Boton } from '../src/components/Formulario';
 import { Pantalla } from '../src/components/Pantalla';
-import { TABLAS } from '../src/db/schema';
-import { NOMBRE, colores } from '../src/theme';
+import { listarObras, type Obra } from '../src/db/obras';
+import { formatearMonto } from '../src/lib/format';
+import { colores } from '../src/theme';
 
 export default function Inicio() {
   const db = useSQLiteContext();
-  const [conteos, setConteos] = useState<Record<string, number>>({});
+  const [obras, setObras] = useState<Obra[]>([]);
 
-  useEffect(() => {
-    (async () => {
-      const resultado: Record<string, number> = {};
-      for (const tabla of TABLAS) {
-        const fila = await db.getFirstAsync<{ n: number }>(`SELECT COUNT(*) AS n FROM ${tabla}`);
-        resultado[tabla] = fila?.n ?? 0;
-      }
-      setConteos(resultado);
-    })();
-  }, [db]);
+  useFocusEffect(
+    useCallback(() => {
+      listarObras(db).then(setObras);
+    }, [db]),
+  );
 
   return (
     <Pantalla>
-      <Text style={estilos.titulo}>{NOMBRE}</Text>
-      <Text style={estilos.subtitulo}>Base local lista. Estos son los registros por tabla:</Text>
-      {TABLAS.map((tabla) => (
-        <View key={tabla} style={estilos.fila}>
-          <Text style={estilos.tabla}>{tabla}</Text>
-          <Text style={estilos.cantidad}>{conteos[tabla] ?? 0}</Text>
-        </View>
+      <Boton titulo="Nueva obra" onPress={() => router.push('/obra/nueva')} />
+      {obras.length === 0 && <Text style={estilos.detalle}>Todavía no hay obras.</Text>}
+      {obras.map((obra) => (
+        <Pressable key={obra.id} style={estilos.tarjeta} onPress={() => router.push(`/obra/${obra.id}`)}>
+          <Text style={estilos.nombre}>{obra.nombre}</Text>
+          <Text style={estilos.detalle}>{formatearMonto(obra.presupuesto_total)}</Text>
+        </Pressable>
       ))}
     </Pantalla>
   );
 }
 
 const estilos = StyleSheet.create({
-  titulo: { fontSize: 24, fontWeight: '700', color: colores.texto },
-  subtitulo: { color: colores.textoSuave },
-  fila: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    backgroundColor: colores.blanco,
-    borderColor: colores.borde,
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: 14,
-  },
-  tabla: { color: colores.texto, fontWeight: '600' },
-  cantidad: { color: colores.secundario, fontWeight: '700' },
+  tarjeta: { backgroundColor: colores.blanco, borderColor: colores.borde, borderWidth: 1, borderRadius: 12, padding: 14 },
+  nombre: { color: colores.texto, fontWeight: '700' },
+  detalle: { color: colores.textoSuave },
 });
