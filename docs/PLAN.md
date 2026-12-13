@@ -1,21 +1,31 @@
-# ObraControl: plan de trabajo
+# ObraControl: plan
 
-## Antes de invertir más
-- [ ] Entrevistar a 5 constructoras o arquitectos y preguntar cuánto pagarían
+Reporte semanal al dueño con fotos, avance y desvío del presupuesto.
+
+## Fase 0. Validación
+- [ ] Entrevistar a 5 posibles clientes (constructoras y arquitectos)
+- [ ] Confirmar el problema y cuánto pagarían
+- [ ] Probar pantallas de muestra
 
 ## Hecho
-- [x] Esquema SQLite y migraciones
-- [x] Lista y alta de obras
-- [x] Rubros, gastos y cálculo de desvío con pruebas
+- [x] Proyecto Expo, esquema SQLite y navegación
+- [x] Lista, alta y detalle (obras, rubros, gastos y cálculo de desvío con pruebas)
 
-## Siguiente, en orden
-1. [ ] Editar y borrar obras, rubros y gastos (`src/db/obras.ts`)
-2. [ ] Historial de gastos por rubro, con proveedor
-3. [ ] Foto del comprobante (`npx expo install expo-image-picker`)
-4. [ ] Pantalla de avance con porcentaje, nota y fotos
-5. [ ] Reporte semanal en PDF (`npx expo install expo-print`) y compartir con `expo-sharing`
-6. [ ] Exportar CSV con `src/lib/csv.ts`
-7. [ ] Piloto con 1 a 3 obras reales
+## Fase 1. Completar la base
+- [ ] Probar la base en un teléfono
+- [ ] Editar y borrar registros
 
-## Cómo empezar
-`npm install`, `npx expo start`. Antes de subir: `npm run typecheck` y `npm test`.
+## Fase 2. Núcleo de la propuesta
+- [ ] Historial de gastos por rubro
+- [ ] Foto del comprobante
+- [ ] Avance de obra
+
+## Fase 3. Diferenciador
+- [ ] Reporte semanal en PDF
+- [ ] Exportación CSV
+
+## Fase 4. Piloto y lanzamiento
+- [ ] Piloto con 1 a 3 clientes
+- [ ] APK y release v1.0.0
+
+Detalle: [PLANNING.md](PLANNING.md) · [ROADMAP.md](ROADMAP.md) · [BACKLOG.md](BACKLOG.md)
