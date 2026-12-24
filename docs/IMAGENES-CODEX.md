@@ -328,4 +328,19 @@ Escena: {ESCENA}
 
 ## Inventario
 
-Se completa al recibir cada imagen.
+**Estado: las 48 imágenes son PROVISIONALES.** Codex se quedó sin cupo (vuelve el 26/12/2026 a las 22:20), así que se
+dibujaron con Python y Pillow (`provisionales.py`, fuera del repositorio): degradados y formas simples con la paleta
+de la sección 3, sin texto, con los mismos nombres y medidas. Hay que regenerarlas con los prompts de este archivo y
+hacer un commit por imagen («Imagen: <nombre>»). El código no cambia: las pide por nombre desde `src/ui/imagenes.ts`.
+
+| Carpeta | Archivos | Estado |
+|---|---|---|
+| `marca/` | icon, adaptive-icon, splash, favicon, pdf-marca | provisional |
+| `cabeceras/` | cabecera-login, pie-login, cabecera-inicio | provisional |
+| `decor/` | card-curve | provisional |
+| `ilustraciones/` | bienvenida-empresa, respaldo, pdf-reporte, avance-obra, comprobante-foto | provisional |
+| `bienvenida/` | bienvenida-presupuesto, bienvenida-gastos, bienvenida-reporte | provisional |
+| `tipos/` | vivienda, remodelacion, comercial, civil | provisional |
+| `vacios/` | 11 estados vacíos | provisional |
+| `categorias/` | 9 rubros | provisional |
+| `demo/` | avance-1 a 4, comprobante-1 a 3 | provisional |
