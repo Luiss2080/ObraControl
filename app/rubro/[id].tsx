@@ -97,7 +97,7 @@ export default function DetalleRubro() {
                 <Image source={imagenCategoria(rubro.categoria)} style={{ width: 60, height: 60 }} accessibilityIgnoresInvertColors />
                 <View className="flex-1 gap-[4px]">
                   <Text className="text-[13px] text-gris">Gastado del rubro</Text>
-                  <Text className="font-extra text-[28px] text-tinta" adjustsFontSizeToFit numberOfLines={1}>
+                  <Text className="font-extra text-[22px] text-tinta" adjustsFontSizeToFit numberOfLines={1}>
                     {m(rubro.gastado)}
                   </Text>
                 </View>

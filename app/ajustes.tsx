@@ -130,7 +130,7 @@ export default function Ajustes() {
             <Separador />
             <OpcionHoja icono="options" texto="Preferencias" detalle="Tema, tamaño de letra, avisos y montos ocultos" onPress={() => router.push('/preferencias')} />
             <Separador />
-            <OpcionHoja icono="notifications" texto="Avisos" detalle="Vistas, por vencer, sin respuesta y por cobrar" onPress={() => router.push('/avisos')} />
+            <OpcionHoja icono="notifications" texto="Avisos" detalle="Sobrecosto, gasto adelantado, avance y entregas" onPress={() => router.push('/avisos')} />
           </Hoja>
         </Aparece>
 
