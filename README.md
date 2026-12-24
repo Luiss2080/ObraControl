@@ -1,178 +1,95 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" width="96" alt="Logo de ObraControl" />
+  <img src="assets/images/marca/icon.png" width="96" alt="Logo de ObraControl" />
   <h1>ObraControl</h1>
-  <p><b>Reporte semanal al dueño con fotos, avance y desvío del presupuesto.</b></p>
+  <p><b>Presupuesto contra gasto real, obra por obra.</b></p>
   <img src="https://img.shields.io/badge/estado-en%20desarrollo-orange?style=for-the-badge" alt="Estado: en desarrollo" />
-  <img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo" alt="Expo" />
-  <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react" alt="React_Native" />
+  <img src="https://img.shields.io/badge/Expo-58-000020?style=for-the-badge&logo=expo" alt="Expo 58" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript" />
   <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite" alt="SQLite" />
-  <img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT" />
-  <img src="https://img.shields.io/github/last-commit/Luiss2080/ObraControl" alt="Último commit" />
-  <img src="https://img.shields.io/badge/PRs-bienvenidos-brightgreen.svg" alt="PRs bienvenidos" />
-  <p>
-    <a href="#-inicio-rápido">Inicio rápido</a> ·
-    <a href="#-características">Características</a> ·
-    <a href="#️-arquitectura">Arquitectura</a> ·
-    <a href="#-pruebas">Pruebas</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
-    <a href="#-contribuir">Contribuir</a>
-  </p>
+  <img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia MIT" />
 </div>
 
-**ObraControl** es una app móvil para Android e iOS que funciona sin conexión: los datos quedan en el teléfono.
+**ObraControl** es una app móvil (Android, iOS y web) para constructoras y arquitectos: cada obra tiene su presupuesto por rubro, se cargan los gastos reales con la foto del comprobante, la app compara presupuesto contra real y avisa cuando un rubro se pasa, se registra el avance con fotos y cada semana se arma un reporte en PDF para el cliente. Funciona **sin conexión**: los datos quedan en el teléfono.
 
-**Para:** Constructoras y arquitectos · **Estado:** en desarrollo (base programada y ejecutada en versión web, sin probar en teléfono)
-
-## 🎬 Vista rápida
+## Vista rápida
 
 <table>
   <tr>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/inicio.png"><img src="docs/screenshots/inicio.png" width="100%" alt="Lista de registros de ObraControl" /></a><br /><sub>Inicio</sub></td>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/nuevo.png"><img src="docs/screenshots/nuevo.png" width="100%" alt="Formulario para nueva obra" /></a><br /><sub>Formulario</sub></td>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/detalle.png"><img src="docs/screenshots/detalle.png" width="100%" alt="Detalle de un registro de ObraControl" /></a><br /><sub>Detalle</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/02-login.png" width="100%" alt="Login" /><br /><sub>Login</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/03-inicio.png" width="100%" alt="Inicio" /><br /><sub>Inicio</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/05-obra.png" width="100%" alt="Detalle de obra" /><br /><sub>Obra</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/06-rubro.png" width="100%" alt="Rubro" /><br /><sub>Rubro</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/07-gasto.png" width="100%" alt="Registrar gasto" /><br /><sub>Gasto con comprobante</sub></td>
+    <td align="center"><img src="docs/screenshots/09-avances.png" width="100%" alt="Avance de obra" /><br /><sub>Avance</sub></td>
+    <td align="center"><img src="docs/screenshots/11-reporte.png" width="100%" alt="Reporte semanal" /><br /><sub>Reporte semanal</sub></td>
+    <td align="center"><img src="docs/screenshots/oscuro-inicio.png" width="100%" alt="Modo oscuro" /><br /><sub>Modo oscuro</sub></td>
   </tr>
 </table>
 
-Capturas de la app ejecutada en su versión web, a tamaño de teléfono y con datos de ejemplo. En Android o iOS puede verse con pequeñas diferencias.
+<p align="center"><img src="docs/screenshots/tablet-obra.png" width="60%" alt="Detalle de obra en tableta" /><br /><sub>Tableta: dos columnas</sub></p>
 
-Flujo principal:
+Capturas de la versión web a tamaño de teléfono (412×915) y tableta (820×1180) con los datos de demostración. Las ilustraciones son **provisionales** hasta generarlas con Codex ([docs/IMAGENES-CODEX.md](docs/IMAGENES-CODEX.md)).
 
-```text
-Inicio (lista) → Registrar → Detalle → agregar datos y ver el resumen
-```
+## Funciones
 
-## ✨ Características
-
-| Característica | Detalle |
+| Función | Detalle |
 |---|---|
-| Lista y alta, pantalla de detalle y formularios | Obras, rubros, gastos y cálculo de desvío con pruebas |
-| Base de datos local SQLite y validaciones con pruebas | Programado |
-
-### 📝 Cómo se usa
-
-1. En **Inicio**, toca **Nueva obra** y completa el formulario.
-2. Toca la obra en la lista para abrirla.
-3. En el detalle se ve **gastado por rubro** y se agregan: rubros, gastos de un rubro.
-
-### Datos que registra
-
-**Obra**
-
-| Campo | Tipo | Obligatorio |
-|---|---|---|
-| Nombre de la obra | Texto | Sí |
-| Presupuesto total (Bs) | Número mayor que cero | Sí |
-
-**Rubros**
-
-| Campo | Tipo | Obligatorio |
-|---|---|---|
-| Nombre del rubro | Texto | Sí |
-| Monto presupuestado (Bs) | Número mayor que cero | Sí |
-
-**Gastos de un rubro**
-
-| Campo | Tipo | Obligatorio |
-|---|---|---|
-| Descripción del gasto | Texto | Sí |
-| Monto (Bs) | Número mayor que cero | Sí |
+| Obras | Cliente, tipo, fechas de inicio y entrega, umbral de alerta (80–95 %), estados, favoritas, buscador y filtros |
+| Presupuesto por rubro | Rubros con categoría ilustrada, presupuesto, orden y desvío; rubros sugeridos al crear la obra |
+| Gastos reales | Proveedor (con sugerencias), medio de pago, cantidad y foto del comprobante con cámara o galería; visor con zoom |
+| Desvío y alertas | Niveles en presupuesto / cerca / sobrecosto, gasto adelantado al avance, proyección final, semana sin avance y entrega próxima; aviso inmediato al guardar |
+| Avance de obra | Porcentaje general o por rubro, nota y hasta 6 fotos; línea de tiempo |
+| Reporte para el cliente | Vista previa semanal y PDF con logo, avance, fotos y desvío por rubro |
+| Exportación | CSV por obra o de todas, con fila de total |
+| Más | Estadísticas con gráficos, proveedores, historial de gastos, equipo (capataces), preferencias, respaldo, ayuda, reclamos |
 
 ### Reglas que aplica la app
 
-- Cada rubro muestra gastado, presupuesto y porcentaje usado.
-- Si el gasto supera el presupuesto del rubro, la línea aparece en rojo.
-- Los datos se guardan solo en el dispositivo: no hay cuentas, servidor ni copia de seguridad.
-
-## 🏗️ Arquitectura
-
-```mermaid
-flowchart LR
-    P["Pantallas<br/>app/ (Expo Router)"] --> C["Componentes y reglas<br/>src/components y src/lib"]
-    C --> D["Consultas<br/>src/db"]
-    D --> S[("SQLite<br/>en el dispositivo")]
-```
-
-| Capa | Tecnología |
+| Regla | Dónde se prueba |
 |---|---|
-| App | React Native + Expo (TypeScript) |
-| Navegación | Expo Router |
-| Datos | SQLite local (expo-sqlite) |
-| Pruebas | Jest |
+| RP-01 Editar un gasto recalcula el desvío | `src/db/__tests__/obra.test.ts` |
+| RP-02 Borrar el gasto borra su foto | `src/db/__tests__/obra.test.ts` |
+| RP-03 El porcentaje va de 0 a 100 | `src/lib/__tests__/obra.test.ts` |
+| RP-04 Sin avances en la semana se indica | `src/db/__tests__/obra.test.ts` |
+| RP-05 Se escapan comas y comillas; el CSV suma igual que la app | `src/lib/__tests__/csv.test.ts`, `src/db/__tests__/obra.test.ts` |
 
-<details>
-<summary>Estructura de carpetas</summary>
-
-```text
-ObraControl/
-├── app/        # Pantallas y rutas
-├── src/        # Base de datos, componentes y lógica
-├── docs/       # Propuesta, planes y estado
-└── .github/    # CI y plantillas
-```
-
-</details>
-
-## 🚀 Inicio rápido
-
-| Requisito | Versión |
-|---|---|
-| Node.js | 20 o superior |
-| Teléfono o emulador | Expo Go, o un emulador de Android o iOS |
-
-1. Clona el repositorio e instala las dependencias.
-   ```bash
-   git clone https://github.com/Luiss2080/ObraControl.git
-   cd ObraControl
-   npm install
-   ```
-2. Levanta la app.
-   ```bash
-   npx expo start
-   ```
-3. Escanea el código QR con Expo Go, o abre un emulador desde la misma terminal.
-
-## 🧪 Pruebas
+## Inicio rápido
 
 ```bash
-npm test
-npx tsc --noEmit
+npm install
+npm run web        # http://localhost:8097
+npx expo start     # Expo Go en el teléfono
 ```
 
-## 🔒 Seguridad
+Cuentas de prueba (solo en desarrollo, contraseña `obra123`): `ingrid` (responsable), `mario` (capataz) y `sofia` (empresa vacía). Ver [docs/CREDENCIALES.md](docs/CREDENCIALES.md).
 
-- Los datos se guardan solo en el dispositivo, en una base SQLite local. No hay servidor, cuentas ni sincronización.
-- La app no pide contraseña: quien tenga el teléfono desbloqueado puede ver los registros.
-- No hay copia de seguridad: si se borra la app o se pierde el teléfono, se pierden los datos.
-- Los problemas de seguridad se informan según la [política de seguridad](SECURITY.md).
+## Arquitectura
 
-## 🚧 Lo que todavía no existe
+- `app/`: pantallas con Expo Router; las de administración se protegen por rol en `app/_layout.tsx`.
+- `src/db/`: SQLite con migraciones en cola; una base por empresa y otra de cuentas.
+- `src/lib/`: reglas puras (desvío, validaciones, reporte, avisos, CSV, PDF) con pruebas.
+- `src/components/`: componentes de la fórmula CrucePass (`ui/`) y de obra (`obra/`).
+- `src/ui/`: paleta claro/oscuro, preferencias, notificaciones y catálogo de imágenes.
 
-- Editar y borrar registros.
-- Historial de gastos por rubro.
-- Foto del comprobante.
-- Avance de obra.
-- Reporte semanal en PDF.
-- Exportación CSV.
-- Prueba en un teléfono real: hasta ahora se ejecutó en la versión web.
+Detalle: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) · [docs/PLAN-CRUCEPASS.md](docs/PLAN-CRUCEPASS.md) · [docs/AUDITORIA.md](docs/AUDITORIA.md)
 
-### 🗺️ Roadmap
+## Pruebas
 
-1. Completar la base (4 días)
-2. Núcleo de la propuesta (7 días)
-3. Diferenciador (5 días)
-4. Piloto y lanzamiento (12 días)
+```bash
+npx tsc --noEmit
+npx expo lint
+npm test
+```
 
-📋 [Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md)
+## Lo que todavía no existe
 
-## 🤝 Contribuir
+- Imágenes definitivas (las actuales son provisionales).
+- Prueba en un teléfono Android real y APK.
+- Las fotos no viajan dentro del respaldo (solo su referencia).
+- Sincronización en la nube.
 
-Leé la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
+## Licencia
 
-## 📄 Licencia
-
-Licencia MIT. Ver [LICENSE](LICENSE).
-
-<div align="center">
-  <sub>Hecho por Luiss2080 · Reporte semanal al dueño con fotos, avance y desvío del presupuesto</sub>
-</div>
+MIT. Ver [LICENSE](LICENSE).
