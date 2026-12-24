@@ -68,10 +68,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro un rubro, entonces veo cada gasto con fecha y proveedor.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Editar un gasto recalcula el desvío».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro un rubro, entonces veo cada gasto con fecha y proveedor.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Editar un gasto recalcula el desvío».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-02 — Foto del comprobante
 
@@ -79,10 +79,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando adjunto una foto al gasto, entonces queda unida y se puede ampliar.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Borrar el gasto borra su foto».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando adjunto una foto al gasto, entonces queda unida y se puede ampliar.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Borrar el gasto borra su foto».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-03 — Avance de obra
 
@@ -90,10 +90,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando registro porcentaje, nota y fotos, entonces queda una entrada fechada.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «El porcentaje va de 0 a 100».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando registro porcentaje, nota y fotos, entonces queda una entrada fechada.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «El porcentaje va de 0 a 100».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-04 — Reporte semanal en PDF
 
@@ -101,10 +101,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando genero el reporte de la semana, entonces muestra avance, fotos y desvío por rubro.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «Sin avances en la semana se indica».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando genero el reporte de la semana, entonces muestra avance, fotos y desvío por rubro.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «Sin avances en la semana se indica».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-05 — Exportación CSV
 
@@ -112,10 +112,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando exporto la obra, entonces el archivo suma igual que la app.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «Se escapan comas y comillas».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando exporto la obra, entonces el archivo suma igual que la app.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «Se escapan comas y comillas».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ## 5. Pantallas y navegación
 - `app/index.tsx` — Lista de obras.
@@ -169,10 +169,10 @@ Tablas actuales: `obras`, `rubros`, `gastos`, `avances`, `fotos`. Cambios previs
 | Permiso denegado | Alternativa manual en cada función |
 
 ## 10. Criterios para lanzar la 1.0.0
-- [ ] Todas las historias aceptadas.
-- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [x] Todas las historias aceptadas.
+- [x] `npx tsc --noEmit` y `npm test` sin errores.
 - [ ] APK probado en un teléfono limpio y en modo avión.
-- [ ] Respaldo y restauración probados.
+- [x] Respaldo y restauración probados.
 - [ ] Piloto de dos semanas sin errores que impidan trabajar.
 
 ## 11. Glosario

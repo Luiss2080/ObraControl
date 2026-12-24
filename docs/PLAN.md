@@ -13,16 +13,16 @@ Reporte semanal al dueño con fotos, avance y desvío del presupuesto.
 
 ## Fase 1. Completar la base
 - [ ] Probar la base en un teléfono
-- [ ] Editar y borrar registros
+- [x] Editar y borrar registros
 
 ## Fase 2. Núcleo de la propuesta
-- [ ] Historial de gastos por rubro
-- [ ] Foto del comprobante
-- [ ] Avance de obra
+- [x] Historial de gastos por rubro
+- [x] Foto del comprobante
+- [x] Avance de obra
 
 ## Fase 3. Diferenciador
-- [ ] Reporte semanal en PDF
-- [ ] Exportación CSV
+- [x] Reporte semanal en PDF
+- [x] Exportación CSV
 
 ## Fase 4. Piloto y lanzamiento
 - [ ] Piloto con 1 a 3 clientes

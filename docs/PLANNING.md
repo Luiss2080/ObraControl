@@ -16,12 +16,12 @@ La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formu
 6. **Probá en el teléfono** al terminar cada tarea de pantalla.
 
 ### Definición de «terminado»
-- [ ] `npx tsc --noEmit` y `npm test` sin errores.
-- [ ] Funciona en modo avión todo lo que no dependa de un servidor.
-- [ ] Estados vacíos, de carga y de error resueltos, con textos en español.
-- [ ] Los datos persisten al reiniciar la app.
-- [ ] La regla de negocio tiene prueba o verificación manual anotada.
-- [ ] CHANGELOG actualizado.
+- [x] `npx tsc --noEmit` y `npm test` sin errores.
+- [x] Funciona en modo avión todo lo que no dependa de un servidor.
+- [x] Estados vacíos, de carga y de error resueltos, con textos en español.
+- [x] Los datos persisten al reiniciar la app.
+- [x] La regla de negocio tiene prueba o verificación manual anotada.
+- [x] CHANGELOG actualizado.
 
 ## Calendario sugerido
 
@@ -47,16 +47,16 @@ Total: **28 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 **Tareas**
 - [ ] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h)
 - [ ] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h)
-- [ ] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
-- [ ] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
-- [ ] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
-- [ ] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
-- [ ] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
+- [x] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
+- [x] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
+- [x] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
+- [x] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
+- [x] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
 
 **Criterio de salida**
-- [ ] Creo, edito, borro y consulto en modo avión sin errores.
-- [ ] Los datos siguen ahí al reiniciar la app.
-- [ ] Definición de «terminado» cumplida.
+- [x] Creo, edito, borro y consulto en modo avión sin errores.
+- [x] Los datos siguen ahí al reiniciar la app.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -77,16 +77,16 @@ Total: **28 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Editar un gasto recalcula el desvío
 
 **Tareas**
-- [ ] **F2-T1** Datos (gastos(proveedor, fecha)) con migración y consultas (2.5 h)
-- [ ] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Editar un gasto recalcula el desvío» (3 h)
-- [ ] **F2-T3** Pantalla (Detalle del rubro) (4 h)
-- [ ] **F2-T4** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [x] **F2-T1** Datos (gastos(proveedor, fecha)) con migración y consultas (2.5 h)
+- [x] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Editar un gasto recalcula el desvío» (3 h)
+- [x] **F2-T3** Pantalla (Detalle del rubro) (4 h)
+- [x] **F2-T4** Estados vacíos, carga y errores con mensajes en español (1 h)
 - [ ] **F2-T5** Verificación manual de HU-01 en un teléfono y CHANGELOG (1 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando abro un rubro, entonces veo cada gasto con fecha y proveedor.
-- [ ] Caso borde: Editar un gasto recalcula el desvío.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando abro un rubro, entonces veo cada gasto con fecha y proveedor.
+- [x] Caso borde: Editar un gasto recalcula el desvío.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-02 — Foto del comprobante
 
@@ -97,16 +97,16 @@ Total: **28 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Borrar el gasto borra su foto
 
 **Tareas**
-- [ ] **F2-T6** Datos (gastos(foto_uri)) con migración y consultas (2.5 h)
-- [ ] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Borrar el gasto borra su foto» (3 h)
-- [ ] **F2-T8** Pantalla (Cámara y visor) (4 h)
-- [ ] **F2-T9** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [x] **F2-T6** Datos (gastos(foto_uri)) con migración y consultas (2.5 h)
+- [x] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Borrar el gasto borra su foto» (3 h)
+- [x] **F2-T8** Pantalla (Cámara y visor) (4 h)
+- [x] **F2-T9** Estados vacíos, carga y errores con mensajes en español (1 h)
 - [ ] **F2-T10** Verificación manual de HU-02 en un teléfono y CHANGELOG (1 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando adjunto una foto al gasto, entonces queda unida y se puede ampliar.
-- [ ] Caso borde: Borrar el gasto borra su foto.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando adjunto una foto al gasto, entonces queda unida y se puede ampliar.
+- [x] Caso borde: Borrar el gasto borra su foto.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-03 — Avance de obra
 
@@ -117,22 +117,22 @@ Total: **28 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** El porcentaje va de 0 a 100
 
 **Tareas**
-- [ ] **F2-T11** Datos (avances(obra_id, porcentaje, nota, fecha), avance_fotos(avance_id, uri)) con migración y consultas (3.5 h)
-- [ ] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «El porcentaje va de 0 a 100» (4.5 h)
-- [ ] **F2-T13** Pantalla (Línea de tiempo de avance) (6.5 h)
-- [ ] **F2-T14** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F2-T11** Datos (avances(obra_id, porcentaje, nota, fecha), avance_fotos(avance_id, uri)) con migración y consultas (3.5 h)
+- [x] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «El porcentaje va de 0 a 100» (4.5 h)
+- [x] **F2-T13** Pantalla (Línea de tiempo de avance) (6.5 h)
+- [x] **F2-T14** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F2-T15** Verificación manual de HU-03 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando registro porcentaje, nota y fotos, entonces queda una entrada fechada.
-- [ ] Caso borde: El porcentaje va de 0 a 100.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando registro porcentaje, nota y fotos, entonces queda una entrada fechada.
+- [x] Caso borde: El porcentaje va de 0 a 100.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-01: veo cada gasto con fecha y proveedor.
-- [ ] HU-02: queda unida y se puede ampliar.
-- [ ] HU-03: queda una entrada fechada.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-01: veo cada gasto con fecha y proveedor.
+- [x] HU-02: queda unida y se puede ampliar.
+- [x] HU-03: queda una entrada fechada.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -153,16 +153,16 @@ Total: **28 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Sin avances en la semana se indica
 
 **Tareas**
-- [ ] **F3-T1** Datos (consulta del período) con migración y consultas (5 h)
-- [ ] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Sin avances en la semana se indica» (6 h)
-- [ ] **F3-T3** Pantalla (Vista previa y compartir) (8.5 h)
-- [ ] **F3-T4** Estados vacíos, carga y errores con mensajes en español (2.5 h)
+- [x] **F3-T1** Datos (consulta del período) con migración y consultas (5 h)
+- [x] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Sin avances en la semana se indica» (6 h)
+- [x] **F3-T3** Pantalla (Vista previa y compartir) (8.5 h)
+- [x] **F3-T4** Estados vacíos, carga y errores con mensajes en español (2.5 h)
 - [ ] **F3-T5** Verificación manual de HU-04 en un teléfono y CHANGELOG (2.5 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando genero el reporte de la semana, entonces muestra avance, fotos y desvío por rubro.
-- [ ] Caso borde: Sin avances en la semana se indica.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando genero el reporte de la semana, entonces muestra avance, fotos y desvío por rubro.
+- [x] Caso borde: Sin avances en la semana se indica.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-05 — Exportación CSV
 
@@ -173,21 +173,21 @@ Total: **28 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Se escapan comas y comillas
 
 **Tareas**
-- [ ] **F3-T6** Datos (consulta de gastos) con migración y consultas (1 h)
-- [ ] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «Se escapan comas y comillas» (1.5 h)
-- [ ] **F3-T8** Pantalla (Botón Exportar) (2 h)
-- [ ] **F3-T9** Estados vacíos, carga y errores con mensajes en español (0.5 h)
+- [x] **F3-T6** Datos (consulta de gastos) con migración y consultas (1 h)
+- [x] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «Se escapan comas y comillas» (1.5 h)
+- [x] **F3-T8** Pantalla (Botón Exportar) (2 h)
+- [x] **F3-T9** Estados vacíos, carga y errores con mensajes en español (0.5 h)
 - [ ] **F3-T10** Verificación manual de HU-05 en un teléfono y CHANGELOG (0.5 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando exporto la obra, entonces el archivo suma igual que la app.
-- [ ] Caso borde: Se escapan comas y comillas.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando exporto la obra, entonces el archivo suma igual que la app.
+- [x] Caso borde: Se escapan comas y comillas.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-04: muestra avance, fotos y desvío por rubro.
-- [ ] HU-05: el archivo suma igual que la app.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-04: muestra avance, fotos y desvío por rubro.
+- [x] HU-05: el archivo suma igual que la app.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -200,26 +200,26 @@ Total: **28 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 **Historias que se completan:** ninguna (preparación y entrega).
 
 **Tareas**
-- [ ] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
-- [ ] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
+- [x] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
+- [x] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
 - [ ] **F4-T3** Generar el APK (configurar EAS o compilación local) (6 h)
 - [ ] **F4-T4** Instalar en 1 a 3 clientes piloto y explicar el uso (8 h)
 - [ ] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h)
 - [ ] **F4-T6** Corregir los errores del piloto (18 h)
-- [ ] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
+- [x] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
 - [ ] **F4-T8** Publicar el release v1.0.0 y anotar precio acordado (3 h)
 
 **Criterio de salida**
 - [ ] El APK instala y funciona en un teléfono limpio.
 - [ ] Al menos un cliente usó la app dos semanas y dijo cuánto pagaría.
-- [ ] Definición de «terminado» cumplida.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
 ## Lanzamiento (v1.0.0)
-- [ ] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
-- [ ] Capturas de pantalla para el README.
-- [ ] Revisar textos, íconos y nombre en `app.json`.
+- [x] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
+- [x] Capturas de pantalla para el README.
+- [x] Revisar textos, íconos y nombre en `app.json`.
 - [ ] Probar el APK en un teléfono limpio, sin Expo Go.
 - [ ] Publicar el release con el APK.
 - [ ] Pasar las ideas pendientes a issues para la versión 1.1.

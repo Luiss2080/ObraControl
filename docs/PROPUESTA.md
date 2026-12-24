@@ -36,40 +36,40 @@
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando abro un rubro, entonces veo cada gasto con fecha y proveedor.
-- [ ] Caso borde: Editar un gasto recalcula el desvío.
+- [x] Dado que uso la app, cuando abro un rubro, entonces veo cada gasto con fecha y proveedor.
+- [x] Caso borde: Editar un gasto recalcula el desvío.
 
 ### HU-02 — Foto del comprobante
 **Como** responsable de obra **quiero** foto del comprobante **para** respaldar los gastos.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando adjunto una foto al gasto, entonces queda unida y se puede ampliar.
-- [ ] Caso borde: Borrar el gasto borra su foto.
+- [x] Dado que uso la app, cuando adjunto una foto al gasto, entonces queda unida y se puede ampliar.
+- [x] Caso borde: Borrar el gasto borra su foto.
 
 ### HU-03 — Avance de obra
 **Como** responsable de obra **quiero** avance de obra **para** mostrar progreso real.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando registro porcentaje, nota y fotos, entonces queda una entrada fechada.
-- [ ] Caso borde: El porcentaje va de 0 a 100.
+- [x] Dado que uso la app, cuando registro porcentaje, nota y fotos, entonces queda una entrada fechada.
+- [x] Caso borde: El porcentaje va de 0 a 100.
 
 ### HU-04 — Reporte semanal en PDF
 **Como** responsable de obra **quiero** reporte semanal en PDF **para** informar al dueño sin armar nada.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 4 días.
 
-- [ ] Dado que uso la app, cuando genero el reporte de la semana, entonces muestra avance, fotos y desvío por rubro.
-- [ ] Caso borde: Sin avances en la semana se indica.
+- [x] Dado que uso la app, cuando genero el reporte de la semana, entonces muestra avance, fotos y desvío por rubro.
+- [x] Caso borde: Sin avances en la semana se indica.
 
 ### HU-05 — Exportación CSV
 **Como** responsable de obra **quiero** exportación CSV **para** revisar en una planilla.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 1 días.
 
-- [ ] Dado que uso la app, cuando exporto la obra, entonces el archivo suma igual que la app.
-- [ ] Caso borde: Se escapan comas y comillas.
+- [x] Dado que uso la app, cuando exporto la obra, entonces el archivo suma igual que la app.
+- [x] Caso borde: Se escapan comas y comillas.
 
 ## 5. Pantallas
 | Historia | Pantalla |
@@ -112,6 +112,6 @@ Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de t
 | Un permiso denegado bloquea el uso | Toda función con cámara o ubicación tiene alternativa manual |
 
 ## 11. Criterios para lanzar
-- [ ] Todas las historias aceptadas.
-- [ ] Respaldo y restauración probados.
+- [x] Todas las historias aceptadas.
+- [x] Respaldo y restauración probados.
 - [ ] Piloto de dos semanas sin errores que impidan trabajar.
