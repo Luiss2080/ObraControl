@@ -1,40 +1,242 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Image, Pressable, RefreshControl, View } from 'react-native';
 
-import { Boton } from '../src/components/Formulario';
-import { Pantalla } from '../src/components/Pantalla';
-import { listarObras, type Obra } from '../src/db/obras';
-import { formatearMonto } from '../src/lib/format';
-import { colores } from '../src/theme';
+import { useSesion } from '../src/auth';
+import { FilaActividad } from '../src/components/FilaActividad';
+import { TarjetaObra } from '../src/components/obra/Filas';
+import { BarraConsumo } from '../src/components/obra/Piezas';
+import { Text } from '../src/components/Texto';
+import { AccesosInicio, DatoChip } from '../src/components/inicio/Piezas';
+import { useAvisos, type AvisoConEstado } from '../src/components/useAvisos';
+import { Aparece, Avatar, Aviso, BotonRedondo, Cargando, ContadorMonto, EncabezadoApp, Hoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
+import { nombreNegocio } from '../src/db/negocio';
+import { listarObras, type ObraConTotales } from '../src/db/obras';
+import { actividadReciente, resumenInicio, type Actividad, type ResumenInicio } from '../src/db/reportes';
+import { textoAvisoDiario } from '../src/lib/avisos';
+import { nivelDesvio } from '../src/lib/desvio';
+import { inicioMes, saludo } from '../src/lib/fechas';
+import { hoyISO, montoCorto } from '../src/lib/format';
+import { semanaDe } from '../src/lib/reporte';
+import { useDiseno } from '../src/ui/diseno';
+import { imagenes } from '../src/ui/imagenes';
+import { programarAvisoDiario } from '../src/ui/notificaciones';
+import { usePaleta } from '../src/ui/paleta';
+import { usePreferencias } from '../src/ui/preferencias';
+import { espacios } from '../src/ui/tokens';
+
+type Datos = { empresa: string; resumen: ResumenInicio; obras: ObraConTotales[]; actividad: Actividad[]; alertas: AvisoConEstado[] };
 
 export default function Inicio() {
+  const pal = usePaleta();
   const db = useSQLiteContext();
-  const [obras, setObras] = useState<Obra[]>([]);
+  const { usuario, salir, puede, nombreRol } = useSesion();
+  const { confirmar } = useDialogos();
+  const { ocultarMontos, avisoDiario, horaAviso } = usePreferencias();
+  const { esTablet } = useDiseno();
+  const { sinLeer, cargar: cargarAvisos } = useAvisos();
+  const [datos, setDatos] = useState<Datos | null>(null);
+  const [error, setError] = useState(false);
+  const [refrescando, setRefrescando] = useState(false);
+  const [verMontos, setVerMontos] = useState<boolean | null>(null);
+  const hoy = hoyISO();
+  const oculto = verMontos == null ? ocultarMontos : !verMontos;
+
+  const cargar = useCallback(async () => {
+    setError(false);
+    try {
+      const [empresa, resumen, obras, actividad, avisos] = await Promise.all([
+        nombreNegocio(db),
+        resumenInicio(db, semanaDe(hoyISO()).desde, inicioMes(hoyISO())),
+        listarObras(db, { estado: 'en_curso' }),
+        actividadReciente(db, 6),
+        cargarAvisos(),
+      ]);
+      // El aviso diario se reprograma con lo pendiente de hoy (sin volver a pedir permiso).
+      if (avisoDiario) void programarAvisoDiario(horaAviso, textoAvisoDiario(avisos), false);
+      setDatos({ empresa, resumen, obras: obras.slice(0, 4), actividad, alertas: avisos.filter((a) => !a.leido).slice(0, 3) });
+    } catch (e) {
+      console.error(e);
+      setError(true);
+    }
+  }, [db, cargarAvisos, avisoDiario, horaAviso]);
 
   useFocusEffect(
     useCallback(() => {
-      listarObras(db).then(setObras);
-    }, [db]),
+      void cargar();
+    }, [cargar]),
   );
 
-  return (
-    <Pantalla>
-      <Boton titulo="Nueva obra" onPress={() => router.push('/obra/nueva')} />
-      {obras.length === 0 && <Text style={estilos.detalle}>Todavía no hay obras.</Text>}
-      {obras.map((obra) => (
-        <Pressable key={obra.id} style={estilos.tarjeta} onPress={() => router.push(`/obra/${obra.id}`)}>
-          <Text style={estilos.nombre}>{obra.nombre}</Text>
-          <Text style={estilos.detalle}>{formatearMonto(obra.presupuesto_total)}</Text>
+  if (!usuario) return null;
+
+  async function confirmarSalida() {
+    if (await confirmar({ titulo: 'Cerrar sesión', mensaje: '¿Quieres salir de ObraControl? Tus datos quedan guardados en el teléfono.', icono: 'log-out-outline', textoAceptar: 'Salir' })) void salir();
+  }
+
+  const encabezado = (
+    <EncabezadoApp
+      titulo={usuario.nombre.split(' ')[0]}
+      subtitulo={`${saludo()} · ${nombreRol}`}
+      solape={36}
+      altoMinimo={150}
+      izquierda={
+        <Pressable onPress={() => router.push('/ajustes')} accessibilityRole="button" accessibilityLabel={`Perfil de ${usuario.nombre}`} className="rounded-pildora border-[2.5px] border-white/85">
+          <Avatar nombre={usuario.nombre} clave={usuario.avatar} tamano={56} />
         </Pressable>
-      ))}
+      }
+      acciones={
+        <>
+          <BotonRedondo icono="notifications-outline" etiqueta="Alertas" contador={sinLeer} onPress={() => router.push('/avisos')} />
+          <BotonRedondo icono="log-out-outline" etiqueta="Cerrar sesión" onPress={confirmarSalida} />
+        </>
+      }
+    />
+  );
+
+  const r = datos?.resumen;
+  const nivel = r ? nivelDesvio(r.presupuesto, r.gastado) : 'ok';
+
+  return (
+    <Pantalla
+      encabezado={encabezado}
+      solape={36}
+      barra="inicio"
+      refreshControl={
+        <RefreshControl
+          refreshing={refrescando}
+          onRefresh={async () => {
+            setRefrescando(true);
+            await cargar();
+            setRefrescando(false);
+          }}
+          tintColor={pal.acento}
+        />
+      }
+    >
+      {error ? (
+        <Aviso titulo="No se pudo cargar" mensaje="No se pudieron leer tus obras. Intenta de nuevo." icono="alert-circle-outline" accion="Reintentar" iconoAccion="refresh" onAccion={() => void cargar()} />
+      ) : !datos || !r ? (
+        <Cargando filas={3} />
+      ) : (
+        <>
+          {/* Resumen principal, como el saldo de CrucePass */}
+          <Aparece>
+            <Hoja relleno={espacios.xl} curva className="gap-m">
+              <View className="flex-row items-center gap-m">
+                {/* Image en web necesita medidas en style. */}
+                <Image source={imagenes.logo} style={{ width: 56, height: 56, borderRadius: 16 }} accessibilityIgnoresInvertColors />
+                <View className="flex-1">
+                  <Text className="font-extra text-[19px] text-tinta" numberOfLines={1}>
+                    {datos.empresa}
+                  </Text>
+                  <Text className="text-[14px] text-gris">Gastado en obras en curso</Text>
+                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={oculto ? 'Mostrar montos' : 'Ocultar montos'}
+                  onPress={() => setVerMontos(oculto)}
+                  hitSlop={8}
+                  className="h-11 w-11 items-center justify-center rounded-pildora bg-marca-suave"
+                >
+                  <Ionicons name={oculto ? 'eye-off' : 'eye'} size={21} color={pal.acento} />
+                </Pressable>
+              </View>
+              <ContadorMonto valor={r.gastado} oculto={oculto} className="font-extra text-[42px] tracking-[-1px] text-tinta" adjustsFontSizeToFit numberOfLines={1} />
+              {r.presupuesto > 0 ? (
+                <View className="gap-[6px]">
+                  <BarraConsumo presupuesto={r.presupuesto} gastado={r.gastado} nivel={nivel} />
+                  <Text className="text-[12.5px] text-gris">
+                    {oculto ? 'Presupuesto oculto' : `${Math.round((r.gastado / r.presupuesto) * 100)} % de ${montoCorto(r.presupuesto)} presupuestado`}
+                  </Text>
+                </View>
+              ) : null}
+              <View className={esTablet ? 'flex-row gap-s' : 'gap-s'}>
+                <View className="flex-1 flex-row gap-s">
+                  <DatoChip icono="calendar" etiqueta="Esta semana" valor={oculto ? '•••' : montoCorto(r.gastadoSemana)} />
+                  <DatoChip icono="hammer" etiqueta="Obras en curso" valor={String(r.enCurso)} />
+                </View>
+                <View className="flex-1 flex-row gap-s">
+                  <DatoChip icono="alert-circle" etiqueta="Con sobrecosto" valor={`${r.excedidos} ${r.excedidos === 1 ? 'rubro' : 'rubros'}`} alerta={r.excedidos > 0} />
+                  <DatoChip icono="camera" etiqueta="Sin comprobante" valor={`${r.sinFoto} del mes`} alerta={r.sinFoto > 0} />
+                </View>
+              </View>
+            </Hoja>
+          </Aparece>
+
+          <Aparece indice={1}>
+            <AccesosInicio dueno={puede('configurar')} esTablet={esTablet} />
+          </Aparece>
+
+          {datos.alertas.length ? (
+            <Aparece indice={2} className="gap-m">
+              <TituloSeccion titulo="Alertas" subtitulo="Lo más urgente primero" accion="Ver todas" onAccion={() => router.push('/avisos')} />
+              <Hoja relleno={espacios.m}>
+                {datos.alertas.map((a, i) => (
+                  <View key={a.clave}>
+                    {i > 0 ? <Separador /> : null}
+                    <Pressable accessibilityRole="button" accessibilityLabel={a.titulo} onPress={() => router.push(a.rubroId ? `/rubro/${a.rubroId}` : `/obra/${a.obraId}`)} className="min-h-[56px] flex-row items-center gap-m py-s">
+                      <View className={`h-10 w-10 items-center justify-center rounded-icono ${a.tipo === 'sobrecosto' ? 'bg-peligro-suave' : 'bg-aviso-suave'}`}>
+                        <Ionicons name={a.tipo === 'sobrecosto' ? 'alert-circle' : 'warning'} size={20} color={a.tipo === 'sobrecosto' ? pal.peligro : pal.aviso} />
+                      </View>
+                      <View className="flex-1">
+                        <Text className="font-extra text-[14.5px] text-tinta" numberOfLines={1}>
+                          {a.titulo}
+                        </Text>
+                        <Text className="text-[12.5px] text-gris" numberOfLines={2}>
+                          {a.detalle}
+                        </Text>
+                      </View>
+                      <Ionicons name="chevron-forward" size={18} color={pal.gris} />
+                    </Pressable>
+                  </View>
+                ))}
+              </Hoja>
+            </Aparece>
+          ) : null}
+
+          {r.obras === 0 ? (
+            <Aparece indice={3}>
+              <Aviso
+                titulo="Todavía no hay obras"
+                mensaje="Crea la primera obra con su presupuesto por rubro y empieza a cargar los gastos."
+                imagen={imagenes.vacios.obras}
+                accion={puede('editar_obra') ? 'Nueva obra' : undefined}
+                iconoAccion="add-circle"
+                onAccion={() => router.push('/obra')}
+              />
+            </Aparece>
+          ) : (
+            <View className={esTablet ? 'flex-row items-start gap-l' : 'gap-l'}>
+              <Aparece indice={3} className={`gap-m ${esTablet ? 'flex-1' : ''}`}>
+                <TituloSeccion titulo="Obras en curso" subtitulo="Presupuesto contra gasto real" accion="Todas" onAccion={() => router.push('/obras')} />
+                {datos.obras.length === 0 ? (
+                  <Aviso titulo="Ninguna obra en curso" mensaje="Las obras pausadas y terminadas están en la lista de obras." imagen={imagenes.vacios.obras} />
+                ) : (
+                  datos.obras.map((o) => <TarjetaObra key={o.id} o={o} oculto={oculto} onPress={() => router.push(`/obra/${o.id}`)} />)
+                )}
+              </Aparece>
+
+              <Aparece indice={4} className={`gap-m ${esTablet ? 'flex-1' : ''}`}>
+                <TituloSeccion titulo="Actividad reciente" accion="Gastos" onAccion={() => router.push('/gastos')} />
+                {datos.actividad.length === 0 ? (
+                  <Aviso titulo="Sin movimientos" mensaje="Aquí vas a ver los gastos y avances que se carguen." imagen={imagenes.vacios.gastos} />
+                ) : (
+                  <Hoja relleno={espacios.m}>
+                    {datos.actividad.map((a, i) => (
+                      <View key={`${a.tipo}-${a.id}`}>
+                        {i > 0 ? <Separador /> : null}
+                        <FilaActividad a={a} hoy={hoy} oculto={oculto} onPress={() => router.push(`/obra/${a.obra_id}`)} />
+                      </View>
+                    ))}
+                  </Hoja>
+                )}
+              </Aparece>
+            </View>
+          )}
+        </>
+      )}
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  tarjeta: { backgroundColor: colores.blanco, borderColor: colores.borde, borderWidth: 1, borderRadius: 12, padding: 14 },
-  nombre: { color: colores.texto, fontWeight: '700' },
-  detalle: { color: colores.textoSuave },
-});
