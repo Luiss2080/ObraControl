@@ -2,23 +2,59 @@
   "expo": {
     "name": "ObraControl",
     "slug": "obracontrol",
+    "description": "Presupuesto contra gasto real de obra: rubros, gastos con foto del comprobante, desvío con alertas de sobrecosto, avance y reporte semanal en PDF para el cliente, sin conexión.",
     "scheme": "obracontrol",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./assets/images/marca/icon.png",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.luiss2080.obracontrol"
     },
     "android": {
-      "package": "com.luiss2080.obracontrol"
+      "package": "com.luiss2080.obracontrol",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#A16207"
+      }
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/marca/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#EAB308"
+        }
+      ],
+      "expo-font",
+      "expo-sqlite",
+      [
+        "expo-notifications",
+        {
+          "color": "#A16207"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "ObraControl usa la cámara para fotografiar los comprobantes y el avance de la obra.",
+          "photosPermission": "ObraControl usa tus fotos para adjuntar comprobantes y fotos del avance."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/images/marca/favicon.png",
+      "name": "ObraControl",
+      "themeColor": "#A16207",
+      "backgroundColor": "#F1F5F9"
     }
   }
 }
