@@ -21,9 +21,13 @@ const SEP = '\u001f';
 export async function listarAvances(db: SQLiteDatabase, obraId: number, f: { desde?: string; hasta?: string; rubroId?: number | null } = {}): Promise<Avance[]> {
   const donde = ['a.obra_id = ?'];
   const p: (string | number)[] = [obraId];
-  if (f.desde) (donde.push('a.fecha >= ?'), p.push(f.desde));
-  if (f.hasta) (donde.push('a.fecha <= ?'), p.push(f.hasta));
-  if (f.rubroId) (donde.push('a.rubro_id = ?'), p.push(f.rubroId));
+  const filtro = (sql: string, v: string | number) => {
+    donde.push(sql);
+    p.push(v);
+  };
+  if (f.desde) filtro('a.fecha >= ?', f.desde);
+  if (f.hasta) filtro('a.fecha <= ?', f.hasta);
+  if (f.rubroId) filtro('a.rubro_id = ?', f.rubroId);
   const filas = await db.getAllAsync<Fila>(
     `SELECT a.id, a.obra_id, a.rubro_id, r.nombre AS rubro, a.fecha, a.porcentaje, a.nota, a.registrado_por,
        (SELECT GROUP_CONCAT(x.uri, '${SEP}') FROM (SELECT uri FROM fotos WHERE avance_id = a.id ORDER BY id) x) AS fotos

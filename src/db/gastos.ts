@@ -30,10 +30,14 @@ export type FiltroGastos = { obraId?: number | null; rubroId?: number | null; de
 export function listarGastos(db: SQLiteDatabase, f: FiltroGastos = {}): Promise<Gasto[]> {
   const donde: string[] = [];
   const p: (string | number)[] = [];
-  if (f.obraId) (donde.push('r.obra_id = ?'), p.push(f.obraId));
-  if (f.rubroId) (donde.push('g.rubro_id = ?'), p.push(f.rubroId));
-  if (f.desde) (donde.push('g.fecha >= ?'), p.push(f.desde));
-  if (f.hasta) (donde.push('g.fecha <= ?'), p.push(f.hasta));
+  const filtro = (sql: string, v: string | number) => {
+    donde.push(sql);
+    p.push(v);
+  };
+  if (f.obraId) filtro('r.obra_id = ?', f.obraId);
+  if (f.rubroId) filtro('g.rubro_id = ?', f.rubroId);
+  if (f.desde) filtro('g.fecha >= ?', f.desde);
+  if (f.hasta) filtro('g.fecha <= ?', f.hasta);
   if (f.conFoto) donde.push('g.comprobante_uri IS NOT NULL');
   if (f.buscar?.trim()) {
     const t = `%${f.buscar.trim()}%`;
