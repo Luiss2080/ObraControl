@@ -30,7 +30,7 @@ export function ResumenObra({ o, rubros, oculto }: { o: ObraConTotales; rubros: 
       <BarraConsumo presupuesto={res.presupuesto} gastado={res.gastado} nivel={res.nivel} avance={avance} alto={12} />
       <Text className="text-[13px] text-gris">
         {res.desvio.porcentaje} % de {oculto ? 'Bs •••' : formatearMonto(res.presupuesto)} presupuestado
-        {avance != null ? ` · la línea negra marca el avance (${avance} %)` : ''}
+        {avance != null ? ` · la rayita marca el avance (${avance} %)` : ''}
       </Text>
       <View className="flex-row gap-m rounded-boton bg-fondo p-m">
         <Dato etiqueta={res.disponible < 0 ? 'Pasado' : 'Disponible'} valor={m(Math.abs(res.disponible))} color={res.disponible < 0 ? pal.peligro : undefined} />
