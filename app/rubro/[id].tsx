@@ -1,6 +1,6 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Image, View } from 'react-native';
 
 import { useSesion } from '../../src/auth';
@@ -59,7 +59,13 @@ export default function DetalleRubro() {
       void cargar();
     }, [cargar]),
   );
-  useEffect(() => setVisibles(TANDA), [buscar, filtro]);
+  // Al cambiar el filtro se vuelve a la primera tanda (ajuste de estado durante el render).
+  const claveFiltro = JSON.stringify([buscar, filtro]);
+  const [filtroAnterior, setFiltroAnterior] = useState(claveFiltro);
+  if (filtroAnterior !== claveFiltro) {
+    setFiltroAnterior(claveFiltro);
+    setVisibles(TANDA);
+  }
 
   const q = buscar.trim().toLowerCase();
   const lista = (gastos ?? []).filter(

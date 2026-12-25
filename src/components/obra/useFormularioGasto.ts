@@ -64,7 +64,7 @@ export function useFormularioGasto(p: { id?: string; obra?: string; rubro?: stri
   }, [db, editando, p.obra, p.rubro]);
 
   useEffect(() => {
-    if (!obraId) return setRubros([]);
+    if (!obraId) return;
     void listarRubros(db, obraId).then((r) => {
       setRubros(r);
       setRubroId((actual) => (actual && r.some((x) => x.id === actual) ? actual : r.length === 1 ? r[0].id : null));

@@ -1,6 +1,6 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { RefreshControl, View } from 'react-native';
 
 import { ListaGastos } from '../src/components/obra/ListaGastos';
@@ -63,7 +63,13 @@ export default function Gastos() {
       void cargar();
     }, [cargar]),
   );
-  useEffect(() => setVisibles(TANDA), [periodo, obraId, buscar, soloSinFoto]);
+  // Al cambiar el filtro se vuelve a la primera tanda (ajuste de estado durante el render).
+  const claveFiltro = JSON.stringify([periodo, obraId, buscar, soloSinFoto]);
+  const [filtroAnterior, setFiltroAnterior] = useState(claveFiltro);
+  if (filtroAnterior !== claveFiltro) {
+    setFiltroAnterior(claveFiltro);
+    setVisibles(TANDA);
+  }
 
   const lista = (gastos ?? []).filter((g) => soloSinFoto === 'todos' || !g.comprobante_uri);
   const total = redondear(lista.reduce((s, g) => s + g.monto, 0));
