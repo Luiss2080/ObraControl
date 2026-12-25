@@ -16,6 +16,7 @@ import { MEDIOS } from '../src/lib/obra';
 import { useDiseno } from '../src/ui/diseno';
 import { imagenes } from '../src/ui/imagenes';
 import { espacios } from '../src/ui/tokens';
+import { volver } from '../src/lib/navegacion';
 
 /** Alta y edición de gasto real con foto del comprobante (HU-02); muestra cómo queda el desvío (RP-01). */
 export default function FormularioGasto() {
@@ -24,7 +25,7 @@ export default function FormularioGasto() {
   const f = useFormularioGasto(params);
   const c = f.campos;
   const { puede } = useSesion();
-  const borrar = useBorrarGasto(() => router.back());
+  const borrar = useBorrarGasto(() => volver());
   const { esTablet } = useDiseno();
   const fila = esTablet ? 'flex-row items-start gap-l' : 'gap-l';
   const celda = esTablet ? 'flex-1' : '';
@@ -35,7 +36,7 @@ export default function FormularioGasto() {
     <EncabezadoApp
       titulo={f.editando ? 'Editar gasto' : 'Registrar gasto'}
       subtitulo={f.obra?.nombre ?? 'Gasto real de obra'}
-      onAtras={() => router.back()}
+      onAtras={() => volver()}
       acciones={
         f.editando && puede('borrar_gasto') ? (
           <BotonRedondo

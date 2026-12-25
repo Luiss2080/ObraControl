@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import { Image, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
@@ -13,6 +13,7 @@ import { CATEGORIAS_RUBRO, validarRubro, type CategoriaRubro } from '../src/lib/
 import { useDiseno } from '../src/ui/diseno';
 import { imagenCategoria } from '../src/ui/imagenes';
 import { espacios } from '../src/ui/tokens';
+import { volver } from '../src/lib/navegacion';
 
 /** Alta y edición de un rubro: nombre, categoría (con su ilustración) y presupuesto. */
 export default function FormularioRubro() {
@@ -61,7 +62,7 @@ export default function FormularioRubro() {
     try {
       await guardarRubro(db, obraId, { nombre, presupuesto: v.presupuesto, categoria }, editando ?? undefined);
       toast({ texto: 'Guardado correctamente.', icono: 'checkmark-circle' });
-      router.back();
+      volver();
     } catch (e) {
       console.error(e);
       setErrores({ general: 'No se pudo guardar. Intenta de nuevo.' });
@@ -71,7 +72,7 @@ export default function FormularioRubro() {
   }
 
   const ancho = esTablet ? '31%' : '30.5%';
-  const encabezado = <EncabezadoApp titulo={editando ? 'Editar rubro' : 'Nuevo rubro'} subtitulo={obraNombre || 'Presupuesto por partida'} onAtras={() => router.back()} />;
+  const encabezado = <EncabezadoApp titulo={editando ? 'Editar rubro' : 'Nuevo rubro'} subtitulo={obraNombre || 'Presupuesto por partida'} onAtras={() => volver()} />;
 
   return (
     <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>

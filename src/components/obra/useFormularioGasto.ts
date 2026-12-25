@@ -1,5 +1,4 @@
 /** Estado y guardado del formulario de gasto (alta y edición). */
-import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -13,6 +12,7 @@ import { formatearMonto, hoyISO, leerMonto, montoParaCampo, redondear } from '..
 import { validarGasto } from '../../lib/obra';
 import { avisarAhora } from '../../ui/notificaciones';
 import { useDialogos } from '../ui';
+import { volver } from '../../lib/navegacion';
 
 export function useFormularioGasto(p: { id?: string; obra?: string; rubro?: string }) {
   const db = useSQLiteContext();
@@ -101,7 +101,7 @@ export function useFormularioGasto(p: { id?: string; obra?: string; rubro?: stri
         void avisarAhora('Sobrecosto en ' + (obra?.nombre ?? 'la obra'), texto, '/avisos');
         await avisar({ titulo: 'Gasto guardado, con sobrecosto', mensaje: texto, tipo: 'aviso', textoAceptar: 'Entendido' });
       } else toast({ texto: editando ? 'Guardado correctamente. El desvío se recalculó.' : 'Guardado correctamente.', icono: 'checkmark-circle' });
-      router.back();
+      volver();
     } catch (e) {
       console.error(e);
       setErrores({ general: 'No se pudo guardar. Intenta de nuevo.' });

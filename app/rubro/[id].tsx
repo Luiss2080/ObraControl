@@ -18,6 +18,7 @@ import { imagenCategoria, imagenes } from '../../src/ui/imagenes';
 import { usePaleta } from '../../src/ui/paleta';
 import { usePreferencias } from '../../src/ui/preferencias';
 import { espacios } from '../../src/ui/tokens';
+import { volver } from '../../src/lib/navegacion';
 
 type Filtro = 'todos' | 'con_foto' | 'sin_foto';
 const TANDA = 30;
@@ -80,7 +81,7 @@ export default function DetalleRubro() {
     <EncabezadoApp
       titulo={rubro?.nombre ?? 'Rubro'}
       subtitulo={rubro ? `${textoCategoria(rubro.categoria)} · ${rubro.cantidad} ${rubro.cantidad === 1 ? 'gasto' : 'gastos'}` : undefined}
-      onAtras={() => router.back()}
+      onAtras={() => volver()}
       acciones={
         rubro && puede('editar_rubro') ? <BotonRedondo icono="create-outline" etiqueta="Editar rubro" onPress={() => router.push({ pathname: '/rubro', params: { obra: String(rubro.obra_id), id: String(rubro.id) } })} /> : undefined
       }
@@ -94,7 +95,7 @@ export default function DetalleRubro() {
       ) : !gastos ? (
         <Cargando filas={3} />
       ) : !rubro || !d ? (
-        <Aviso titulo="El rubro ya no existe" mensaje="Puede que se haya borrado." imagen={imagenes.vacios.busqueda} accion="Volver" onAccion={() => router.back()} />
+        <Aviso titulo="El rubro ya no existe" mensaje="Puede que se haya borrado." imagen={imagenes.vacios.busqueda} accion="Volver" onAccion={() => volver()} />
       ) : (
         <>
           <Aparece>

@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Image, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '../src/components/Texto';
 import { useDiseno } from '../src/ui/diseno';
 import { fuenteFoto } from '../src/ui/imagenes';
+import { volver } from '../src/lib/navegacion';
 
 /** Visor de una foto (comprobante o avance) a pantalla completa, con zoom al doble. */
 export default function Visor() {
@@ -21,7 +22,7 @@ export default function Visor() {
   return (
     <View className="flex-1 bg-black" style={{ paddingTop: top, paddingBottom: bottom }}>
       <View className="h-[64px] flex-row items-center gap-m px-l">
-        <Pressable accessibilityRole="button" accessibilityLabel="Cerrar" onPress={() => router.back()} className="h-11 w-11 items-center justify-center rounded-pildora bg-white/15">
+        <Pressable accessibilityRole="button" accessibilityLabel="Cerrar" onPress={() => volver()} className="h-11 w-11 items-center justify-center rounded-pildora bg-white/15">
           <Ionicons name="close" size={24} color="#FFFFFF" />
         </Pressable>
         <Text className="flex-1 font-extra text-[16px] text-white" numberOfLines={1}>

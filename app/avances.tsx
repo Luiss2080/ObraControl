@@ -18,6 +18,7 @@ import { MENSAJE_SIN_AVANCES, semanaDe } from '../src/lib/reporte';
 import { imagenes } from '../src/ui/imagenes';
 import { usePaleta } from '../src/ui/paleta';
 import { espacios } from '../src/ui/tokens';
+import { volver } from '../src/lib/navegacion';
 
 /** HU-03: línea de tiempo del avance de una obra, con sus fotos. */
 export default function LineaDeTiempo() {
@@ -58,7 +59,7 @@ export default function LineaDeTiempo() {
   const lista = (avances ?? []).filter((a) => alcance === 'todo' || (alcance === 'obra') === (a.rubro_id == null));
   const semana = semanaDe(hoy);
   const sinSemana = obra?.estado === 'en_curso' && !(avances ?? []).some((a) => a.fecha >= semana.desde);
-  const encabezado = <EncabezadoApp titulo="Avance de obra" subtitulo={obra?.nombre ?? 'Línea de tiempo'} onAtras={() => router.back()} />;
+  const encabezado = <EncabezadoApp titulo="Avance de obra" subtitulo={obra?.nombre ?? 'Línea de tiempo'} onAtras={() => volver()} />;
 
   return (
     <Pantalla encabezado={encabezado} pie={obraId ? <BotonDegradado texto="Registrar avance" icono="add-circle" onPress={() => router.push({ pathname: '/avance', params: { obra: String(obraId) } })} /> : undefined}>

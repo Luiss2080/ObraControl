@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { Image, View } from 'react-native';
@@ -19,6 +19,7 @@ import { useDiseno } from '../src/ui/diseno';
 import { imagenes } from '../src/ui/imagenes';
 import { usePaleta } from '../src/ui/paleta';
 import { espacios } from '../src/ui/tokens';
+import { volver } from '../src/lib/navegacion';
 
 const SEMANAS = ultimasSemanas(hoyISO(), 8);
 const etiquetaSemana = (s: { desde: string; hasta: string }, i: number) => (i === 0 ? 'Esta semana' : i === 1 ? 'La anterior' : `${Number(s.desde.slice(8))} ${mesCorto(s.desde)}`);
@@ -68,7 +69,7 @@ export default function VistaReporte() {
   }
 
   const r = datos?.reporte;
-  const encabezado = <EncabezadoApp titulo="Reporte semanal" subtitulo={r ? `${fechaCorta(r.desde)} al ${fechaCorta(r.hasta)}` : 'Para el cliente'} onAtras={() => router.back()} />;
+  const encabezado = <EncabezadoApp titulo="Reporte semanal" subtitulo={r ? `${fechaCorta(r.desde)} al ${fechaCorta(r.hasta)}` : 'Para el cliente'} onAtras={() => volver()} />;
   const pie = datos ? (
     <View className="flex-row gap-s">
       <BotonDegradado className="flex-[1.4]" texto="Compartir PDF" icono="share-social" onPress={() => void compartir()} cargando={generando} />

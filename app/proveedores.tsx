@@ -14,6 +14,7 @@ import { imagenes } from '../src/ui/imagenes';
 import { usePaleta } from '../src/ui/paleta';
 import { usePreferencias } from '../src/ui/preferencias';
 import { espacios } from '../src/ui/tokens';
+import { volver } from '../src/lib/navegacion';
 
 /** Totales por proveedor (de todas las obras o de una), ordenados de mayor a menor. */
 export default function Proveedores() {
@@ -37,7 +38,7 @@ export default function Proveedores() {
   const q = buscar.trim().toLowerCase();
   const visibles = (lista ?? []).filter((p) => !q || p.proveedor.toLowerCase().includes(q));
   const maximo = Math.max(1, ...(lista ?? []).map((p) => p.total));
-  const encabezado = <EncabezadoApp titulo="Proveedores" subtitulo={nombreObra ?? 'Cuánto se le compró a cada uno'} onAtras={() => router.back()} />;
+  const encabezado = <EncabezadoApp titulo="Proveedores" subtitulo={nombreObra ?? 'Cuánto se le compró a cada uno'} onAtras={() => volver()} />;
 
   return (
     <Pantalla encabezado={encabezado}>

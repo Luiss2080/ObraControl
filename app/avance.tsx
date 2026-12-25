@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import { Image, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
@@ -16,6 +16,7 @@ import { MENSAJE_PORCENTAJE, validarAvance } from '../src/lib/obra';
 import { imagenes } from '../src/ui/imagenes';
 import { usePaleta } from '../src/ui/paleta';
 import { espacios } from '../src/ui/tokens';
+import { volver } from '../src/lib/navegacion';
 
 /** HU-03: registra porcentaje, nota y fotos; queda una entrada fechada (RP-03: de 0 a 100). */
 export default function RegistrarAvance() {
@@ -72,7 +73,7 @@ export default function RegistrarAvance() {
     try {
       await guardarAvance(db, { obraId, rubroId: rubroId || null, fecha, porcentaje: v.porcentaje, nota, fotos, autor: usuario?.nombre ?? null });
       toast({ texto: 'Guardado correctamente.', icono: 'checkmark-circle' });
-      router.back();
+      volver();
     } catch (e) {
       console.error(e);
       setErrores({ general: 'No se pudo guardar. Intenta de nuevo.' });
@@ -82,7 +83,7 @@ export default function RegistrarAvance() {
   }
 
   const pct = Number.isFinite(valor) ? Math.min(100, Math.max(0, valor)) : 0;
-  const encabezado = <EncabezadoApp titulo="Registrar avance" subtitulo={obras?.find((o) => o.id === obraId)?.nombre ?? 'Porcentaje, nota y fotos'} onAtras={() => router.back()} />;
+  const encabezado = <EncabezadoApp titulo="Registrar avance" subtitulo={obras?.find((o) => o.id === obraId)?.nombre ?? 'Porcentaje, nota y fotos'} onAtras={() => volver()} />;
 
   return (
     <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>

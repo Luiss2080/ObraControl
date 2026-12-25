@@ -12,6 +12,7 @@ import { hoyISO, montoParaCampo } from '../src/lib/format';
 import { RUBROS_SUGERIDOS, TIPOS_OBRA, validarObra, type TipoObra } from '../src/lib/obra';
 import { useDiseno } from '../src/ui/diseno';
 import { espacios } from '../src/ui/tokens';
+import { volver } from '../src/lib/navegacion';
 
 const UMBRALES = [80, 85, 90, 95] as const;
 
@@ -68,7 +69,7 @@ export default function FormularioObra() {
       const nuevo = await guardarObra(db, datos, editando ?? undefined);
       if (!editando && sugeridos) for (const r of RUBROS_SUGERIDOS) await crearRubro(db, nuevo, r.nombre, 0, r.categoria);
       toast({ texto: 'Guardado correctamente.', icono: 'checkmark-circle' });
-      if (editando) router.back();
+      if (editando) volver();
       else router.replace(`/obra/${nuevo}`);
     } catch (e) {
       console.error(e);
@@ -78,7 +79,7 @@ export default function FormularioObra() {
     }
   }
 
-  const encabezado = <EncabezadoApp titulo={editando ? 'Editar obra' : 'Nueva obra'} subtitulo="Datos, presupuesto y alertas" onAtras={() => router.back()} />;
+  const encabezado = <EncabezadoApp titulo={editando ? 'Editar obra' : 'Nueva obra'} subtitulo="Datos, presupuesto y alertas" onAtras={() => volver()} />;
 
   return (
     <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>

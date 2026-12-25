@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { Image, KeyboardAvoidingView, Platform, View } from 'react-native';
 
@@ -8,6 +7,7 @@ import { Aparece, BotonDegradado, Campo, EncabezadoApp, Hoja, Pantalla, TituloSe
 import { useDiseno } from '../src/ui/diseno';
 import { imagenes } from '../src/ui/imagenes';
 import { espacios } from '../src/ui/tokens';
+import { volver } from '../src/lib/navegacion';
 
 /** Registro de un responsable de obra nuevo: crea su empresa vacía y entra. */
 export default function Registro() {
@@ -34,7 +34,7 @@ export default function Registro() {
 
   return (
     <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Pantalla encabezado={<EncabezadoApp titulo="Crear empresa" subtitulo="Tus obras y su presupuesto, en el teléfono" onAtras={() => router.back()} />}>
+      <Pantalla encabezado={<EncabezadoApp titulo="Crear empresa" subtitulo="Tus obras y su presupuesto, en el teléfono" onAtras={() => volver('/login')} />}>
         <Aparece>
           <Hoja relleno={espacios.xl} className="gap-l">
             <Image source={imagenes.ilustraciones.empresa} style={{ width: '100%', height: 150 }} resizeMode="contain" accessibilityIgnoresInvertColors />
