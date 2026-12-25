@@ -6,7 +6,6 @@ import { Image, KeyboardAvoidingView, Platform, Pressable, View } from 'react-na
 
 import { useSesion } from '../src/auth';
 import { BloqueFotos, SelectorObra } from '../src/components/obra/Selectores';
-import { Text } from '../src/components/Texto';
 import { TextoError } from '../src/components/TextoError';
 import { Aparece, Aviso, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, SelectorFecha, TituloSeccion, useDialogos } from '../src/components/ui';
 import { guardarAvance, ultimoPorcentaje } from '../src/db/avances';

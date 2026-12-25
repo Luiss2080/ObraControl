@@ -29,7 +29,7 @@ export default function Estadisticas() {
   const hoy = hoyISO();
   const desde = sumarMeses(inicioMes(hoy), -(rango - 1));
 
-  const cargar = useCallback(async () => setDatos(await estadisticas(db, desde)), [db, desde]);
+  const cargar = useCallback(async () => setDatos(await estadisticas(db, sumarMeses(inicioMes(hoyISO()), -(rango - 1)))), [db, rango]);
   useFocusEffect(
     useCallback(() => {
       void cargar();
