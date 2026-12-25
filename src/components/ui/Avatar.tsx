@@ -10,7 +10,7 @@ export const TONOS = [
   ['#FEF9C3', '#A16207'],
   ['#DBEAFE', '#1D4ED8'],
   ['#CCFBF1', '#0F766E'],
-  ['#EDE9FE', '#6D28D9'],
+  ['#FFEDD5', '#C2410C'],
   ['#FCE7F3', '#BE185D'],
   ['#FEF3C7', '#B45309'],
   ['#E7E5E4', '#44403C'],
