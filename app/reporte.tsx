@@ -105,8 +105,11 @@ export default function VistaReporte() {
                         {datos.obra.nombre}
                       </Text>
                       <Text className="text-[13px] text-gris">{datos.obra.cliente ?? 'Sin cliente'}</Text>
+                      {/* La insignia va bajo el nombre para que este no se corte en celular. */}
+                      <View className="flex-row mt-[6px]">
+                        <InsigniaNivel nivel={r.nivel} />
+                      </View>
                     </View>
-                    <InsigniaNivel nivel={r.nivel} />
                   </View>
                   <BarraConsumo presupuesto={r.presupuesto} gastado={r.gastado} nivel={r.nivel} avance={r.avance} alto={12} />
                   <View className={esTablet ? 'flex-row gap-m' : 'gap-m'}>
