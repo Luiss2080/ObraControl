@@ -57,3 +57,19 @@ Revisión hecha al pasar la app a la fórmula CrucePass (diciembre de 2026).
 | PROPUESTA | Criterios de HU-01 a HU-05 | Hecho ahora | Ver filas anteriores |
 | PLAN Fase 0 | Entrevistas y validación con clientes | Imposible sin clientes reales | — |
 | Fórmula CrucePass | Login con acceso rápido y redes reales, bienvenida, preferencias, avisos con insignia, estadísticas, historial, favoritos, ayuda, reclamos, perfil, clave, acerca | Hecho ahora | Ver `docs/PLAN-CRUCEPASS.md` |
+
+## Revisión final BRIEF7
+
+Revisión en pantalla contra CrucePass (celular 412×915 y tablet 820×1180, claro y oscuro) con Ingrid (responsable)
+y Mario (capataz).
+
+| Hallazgo | Nivel | Arreglo |
+|---|---|---|
+| Al guardar un gasto abierto directo (aviso, enlace o recarga) salía el error «GO_BACK was not handled» | Alto | `volver()` en `src/lib/navegacion.ts`: si no hay historial, va a una ruta fija; se usa en todos los formularios y pantallas con «Atrás» |
+| En el reporte semanal el nombre de la obra se cortaba («Casa Vargas, d…») por la insignia | Medio | La insignia va bajo el nombre |
+| La leyenda de la barra decía «la línea negra», que en oscuro es clara | Bajo | «la rayita marca el avance» |
+| Avatares en violeta, fuera de la paleta ocre de la marca | Bajo | Ese tono pasa a naranja |
+
+Acción real comprobada: dos gastos de instalación eléctrica guardados (el gastado en obras subió a Bs 197.330,00).
+Permisos: el capataz que abre por URL usuarios, empresa, nueva obra, estadísticas o respaldo vuelve a Inicio. Sin
+errores de consola.
