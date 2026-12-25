@@ -328,19 +328,24 @@ Escena: {ESCENA}
 
 ## Inventario
 
-**Estado: las 48 imágenes son PROVISIONALES.** Codex se quedó sin cupo (vuelve el 26/12/2026 a las 22:20), así que se
-dibujaron con Python y Pillow (`provisionales.py`, fuera del repositorio): degradados y formas simples con la paleta
-de la sección 3, sin texto, con los mismos nombres y medidas. Hay que regenerarlas con los prompts de este archivo y
-hacer un commit por imagen («Imagen: <nombre>»). El código no cambia: las pide por nombre desde `src/ui/imagenes.ts`.
+**Estado (25/12/2026): las 48 imágenes son dibujadas, no de Codex.** Codex respondió, pero sin su herramienta de
+imágenes, así que con autorización del usuario se dibujaron como ilustraciones vectoriales SVG (planas, con
+degradados suaves, sombras y volumen, en la paleta amarillo obra y ocre de la sección 3, sin texto ni marcas) y se
+convirtieron a PNG con resvg, con la medida final de cada sección (las cabeceras pasan de 841 px a 1536 px de ancho,
+con la misma proporción) y transparencia real donde corresponde. Reemplazan a las provisionales de Pillow. Un commit
+por imagen («Imagen: <nombre>»). El código no cambia: las pide por nombre desde `src/ui/imagenes.ts`.
 
-| Carpeta | Archivos | Estado |
+| Carpeta | Archivos | Origen |
 |---|---|---|
-| `marca/` | icon, adaptive-icon, splash, favicon, pdf-marca | provisional |
-| `cabeceras/` | cabecera-login, pie-login, cabecera-inicio | provisional |
-| `decor/` | card-curve | provisional |
-| `ilustraciones/` | bienvenida-empresa, respaldo, pdf-reporte, avance-obra, comprobante-foto | provisional |
-| `bienvenida/` | bienvenida-presupuesto, bienvenida-gastos, bienvenida-reporte | provisional |
-| `tipos/` | vivienda, remodelacion, comercial, civil | provisional |
-| `vacios/` | 11 estados vacíos | provisional |
-| `categorias/` | 9 rubros | provisional |
-| `demo/` | avance-1 a 4, comprobante-1 a 3 | provisional |
+| `marca/` | icon, adaptive-icon, splash, favicon, pdf-marca | Dibujada: tablilla con gráfico y check, casco, ladrillos y regla; arco ocre noche |
+| `cabeceras/` | cabecera-login, pie-login, cabecera-inicio | Dibujada: obra de ladrillo con andamio, mezcladora, bolsas de cemento, tablilla y casco |
+| `decor/` | card-curve | Dibujada |
+| `ilustraciones/` | bienvenida-empresa, respaldo, pdf-reporte, avance-obra, comprobante-foto | Dibujada |
+| `bienvenida/` | bienvenida-presupuesto, bienvenida-gastos, bienvenida-reporte | Dibujada |
+| `tipos/` | vivienda, remodelacion, comercial, civil | Dibujada |
+| `vacios/` | 11 estados vacíos | Dibujada |
+| `categorias/` | 9 rubros | Dibujada |
+| `demo/` | avance-1 a 4, comprobante-1 a 3 | Dibujada como escena ilustrada (no es fotografía): etapas de la obra y notas de compra con garabatos ilegibles |
+
+Cuando Codex vuelva a tener su herramienta de imágenes, se pueden regenerar con los prompts de este archivo en las
+mismas rutas (en especial `demo/`, que pide fotografía).
