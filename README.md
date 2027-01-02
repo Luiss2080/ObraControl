@@ -25,28 +25,37 @@
 
 ## 🎬 Vista rápida
 
-Capturas reales de la app en el navegador, a tamaño de celular, con datos de ejemplo ficticios.
+<div align="center">
+  <img src="docs/screenshots/03-inicio.png" width="300" alt="Inicio de ObraControl: gasto total de las obras en curso contra el presupuesto, accesos rápidos y alertas de sobrecosto" />
+  <br><sub>Pantalla de inicio: gasto total contra presupuesto, accesos rápidos y alertas.</sub>
+</div>
+
+> Capturas reales de la app web de Expo (`npm run web`) a 390 × 844 con factor de escala 2, con las cuentas y datos ficticios de desarrollo.
+
+## 🧭 Funcionalidades
 
 <table>
  <tr>
-  <td align="center" valign="top"><img src="docs/screenshots/02-login.png" width="240" alt="Inicio de sesión"><br><sub>Inicio de sesión</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/03-inicio.png" width="240" alt="Inicio"><br><sub>Inicio</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/05-obra.png" width="240" alt="Detalle de obra"><br><sub>Detalle de obra</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/06-rubro.png" width="240" alt="Rubro"><br><sub>Rubro</sub></td>
+  <td align="center" valign="top"><b>Obras con avance y alertas</b><br><img src="docs/screenshots/obras.png" width="300" alt="Lista de obras con barra de presupuesto, avance y aviso de rubros con sobrecosto"></td>
+  <td align="center" valign="top"><b>Detalle de obra</b><br><img src="docs/screenshots/05-obra.png" width="300" alt="Detalle de obra con gasto real, disponible, proyección al terminar y rubros"></td>
  </tr>
  <tr>
-  <td align="center" valign="top"><img src="docs/screenshots/07-gasto.png" width="240" alt="Gasto con comprobante"><br><sub>Gasto con comprobante</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/09-avances.png" width="240" alt="Avance de obra"><br><sub>Avance de obra</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/11-reporte.png" width="240" alt="Reporte semanal"><br><sub>Reporte semanal</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/oscuro-inicio.png" width="240" alt="Inicio, tema oscuro"><br><sub>Inicio, tema oscuro</sub></td>
+  <td align="center" valign="top"><b>Avance con fotos</b><br><img src="docs/screenshots/09-avances.png" width="300" alt="Línea de tiempo de avances de obra con porcentaje, nota y foto"></td>
+  <td align="center" valign="top"><b>Reporte semanal</b><br><img src="docs/screenshots/11-reporte.png" width="300" alt="Reporte semanal de una obra con avance, gasto de la semana y botón para compartir PDF"></td>
+ </tr>
+ <tr>
+  <td align="center" valign="top"><b>Estadísticas</b><br><img src="docs/screenshots/13-estadisticas.png" width="300" alt="Estadísticas con cifras de gasto y gráfico de gasto por mes"></td>
+  <td align="center" valign="top"><b>Proveedores</b><br><img src="docs/screenshots/proveedores.png" width="300" alt="Proveedores ordenados por monto comprado con barras de proporción"></td>
  </tr>
 </table>
 
-En tablet:
+### 📱 En el celular
 
 <table>
  <tr>
-  <td align="center" valign="top"><img src="docs/screenshots/tablet-obra.png" width="420" alt="Detalle de obra"><br><sub>Detalle de obra</sub></td>
+  <td align="center" valign="top"><b>Ingreso</b><br><img src="docs/screenshots/movil-login.png" width="260" alt="Pantalla de ingreso con acceso rápido de prueba"></td>
+  <td align="center" valign="top"><b>Gastos con comprobante</b><br><img src="docs/screenshots/movil-gastos.png" width="260" alt="Lista de gastos con filtros, total y foto del comprobante"></td>
+  <td align="center" valign="top"><b>Tema oscuro</b><br><img src="docs/screenshots/movil-oscuro.png" width="260" alt="Pantalla de inicio en tema oscuro"></td>
  </tr>
 </table>
 
@@ -126,6 +135,8 @@ npm test
 npx tsc --noEmit
 npm run lint
 ```
+
+Última ejecución: **53 pruebas en 15 suites** pasan con Jest, y `tsc --noEmit` y `expo lint` terminan sin errores.
 
 ## 🔒 Seguridad
 
