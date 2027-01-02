@@ -25,10 +25,10 @@
 
 ## 🎬 Vista rápida
 
-<div align="center">
-  <img src="docs/screenshots/03-inicio.png" width="300" alt="Inicio de ObraControl: gasto total de las obras en curso contra el presupuesto, accesos rápidos y alertas de sobrecosto" />
-  <br><sub>Pantalla de inicio: gasto total contra presupuesto, accesos rápidos y alertas.</sub>
-</div>
+<p align="center">
+  <img src="docs/screenshots/tablet-obra.png" width="85%" alt="Detalle de la obra Casa Vargas con gasto real, avance, rubros con barras de presupuesto, gráfico de gasto y últimos movimientos" />
+  <br><sub>Detalle de obra en formato ancho (app web de Expo): gasto real, avance, rubros y últimos movimientos.</sub>
+</p>
 
 > Capturas reales de la app web de Expo (`npm run web`) a 390 × 844 con factor de escala 2, con las cuentas y datos ficticios de desarrollo.
 
@@ -101,6 +101,37 @@ flowchart LR
 - `src/lib/`: reglas puras (desvío, validaciones, reporte, avisos, CSV, PDF) con pruebas.
 - `src/components/`: componentes de la fórmula CrucePass (`ui/`) y de obra (`obra/`).
 - `src/ui/`: paleta claro/oscuro, preferencias, notificaciones y catálogo de imágenes.
+
+<details>
+<summary>Módulos principales</summary>
+
+| Módulo | Ubicación | Responsabilidad |
+|---|---|---|
+| Pantallas | `app/` | Rutas con Expo Router: obras, gastos, avances, reporte, estadísticas, proveedores, ajustes y administración |
+| Base de datos | `src/db/` | Esquema, migraciones, consultas de obras, rubros, gastos, avances y reportes; datos demo |
+| Reglas | `src/lib/` | Desvío, validaciones, avisos, CSV y PDF, con pruebas |
+| Componentes | `src/components/` | `ui/`, `obra/` e `inicio/` |
+| Tema y catálogo | `src/ui/`, `src/theme.ts` | Paleta claro/oscuro, preferencias e imágenes |
+| Autenticación | `src/auth.tsx` | Sesión local por rol |
+
+</details>
+
+<details>
+<summary>Estructura de carpetas</summary>
+
+```text
+ObraControl/
+├── app/          # pantallas (Expo Router)
+├── src/
+│   ├── components/   # ui, obra, inicio
+│   ├── db/           # SQLite, migraciones, consultas
+│   ├── lib/          # reglas puras
+│   └── ui/           # tema, preferencias
+├── assets/       # imágenes y marca
+└── docs/         # documentación y capturas
+```
+
+</details>
 
 Detalle: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) · [docs/PLAN-CRUCEPASS.md](docs/PLAN-CRUCEPASS.md) · [docs/AUDITORIA.md](docs/AUDITORIA.md)
 
